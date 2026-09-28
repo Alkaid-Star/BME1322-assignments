@@ -1,6 +1,11 @@
-# BME1322-assignment0
-> Topic : BME1322 assignment 0：我的个人 AI 协作工作流
+# BME1322-assignments
+> Student：戚桐瑜 2024591032
 >
-> Author : 戚桐瑜 2024591032
->
-> Date : 2026.9.26
+
+上海科技大学 BME1322 “人工智能(BME)” 课程的个人作业仓库。
+
+| 作业编号    | Topic                    | 目录                           | tag             |
+| ----------- | ------------------------ | ------------------------------ | --------------- |
+| assignment0 | 个人 AI 协作工作流       | [./assignment0](./assignment0) | assignment-zero |
+| assignment1 | 广义五子棋游戏与对抗搜索 | [./assignment1](./assignment1) | TBD             |
+
