@@ -1,0 +1,2 @@
+# Python 3.10+; no third-party Python packages required.
+# Tkinter/Tk is included with the standard Windows Python installer.

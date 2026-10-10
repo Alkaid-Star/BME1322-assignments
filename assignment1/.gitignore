@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tmp/
+assignment-1-code/__MACOSX/
+results/
+tests/
+.vscode/
+audit_report_data.py
+compare_mcts.py
+compare_mcts_v2.py
+compare_ordering.py
+compare_versions.py
+Gomoku Game (Assignment - 1).pdf
+lzr.py
+mcts_report.md
+mcts_v2_report.md
+minimax_rename.md
+move_ordering_report.md
+optimization_history.md
+report_experiments.py
+tune_ai.py
+tune_weights.py
+tuning_report.md
+weight_tuning_report.md
+gomoku_ai_kuma.py
