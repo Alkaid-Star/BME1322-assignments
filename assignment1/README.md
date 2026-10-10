@@ -63,4 +63,4 @@ python main.py
 | `ai_mcts_v2.py` | MCTS 优化分支：全盘战术检查、增量窗口、短 rollout 估值、UCT 先验及树复用 |
 | `random_ai.py` | 符合协议的随机测试对手 |
 | `requirements.txt` | 环境说明（无第三方 Python 依赖） |
-
+| `/assets` | Markdown 文档中的图像附件 |
