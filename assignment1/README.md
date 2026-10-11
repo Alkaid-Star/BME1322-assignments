@@ -6,13 +6,15 @@
 >
 > 按课程 PDF 整理的 Markdown 报告见 **[report.md](report.md)**。当前保留 MiniMax v0～v6，最终版本为 v6。
 >
+> 另提供 **[AlphaZero 扩展](gomoku_alphazero_v3/README.md)**，入口为 **[gomoku_alphazero_v3/gomoku_az.py](gomoku_alphazero_v3/gomoku_az.py)**，使用已选 v2 网络权重与 v3 搜索，可通过 GUI 加载。
+>
 > **本文件不起到替代最终report的作用，仅作为如何使用和阅读本库的提示。**
 
 ## 一、关于五子棋游戏程序
 
 ### 1.1 运行
 
-需要 Python 3.10 或更新版本及 Tkinter，不需要 pip 安装第三方依赖。
+基础游戏、MiniMax 和传统 MCTS 需要 Python 3.10 或更新版本及 Tkinter，无需第三方 Python 依赖。AlphaZero 扩展还需要 NumPy 和 PyTorch，安装与加载方法见下文 1.4。
 
 Windows 官方 Python 安装程序通常包含 Tkinter；可用 `python -m tkinter` 检查。
 
@@ -41,9 +43,35 @@ python main.py
 - **人人对战**：双方轮流点击棋盘交点，黑方先行。
 - **人机对战**：可选择玩家执黑或执白，并选择对方的 AI。
 - **机机对战**：分别选择黑方与白方 AI，自动进行对局。
-- **AI 选择**：默认选择正式版 MiniMax v6，另可选择 MiniMax v0～v6、MCTS/UCT v1/v2 和随机 AI。选择“添加 AI 文件”仍可加载其他符合统一协议的 `.py` 文件。模型在新对局启动时初始化，黑白双方可分别选择。
+- **AI 选择**：默认选择正式版 MiniMax v6，另可选择 MiniMax v0～v6、MCTS/UCT v1/v2 和随机 AI。选择“添加 AI 文件”可加载 AlphaZero 入口 `gomoku_alphazero_v3/gomoku_az.py` 或其他符合统一协议的 `.py` 文件。模型在新对局启动时初始化，黑白双方可分别选择。
 - **暂停**：暂停后不开始下一步；已经计算中的 AI 会完成当前一步。
 - **重新开始 / 关闭窗口**：终止当前 AI 进程，旧对局的结果不会落入新棋盘。
+
+### 1.4 使用 AlphaZero 扩展
+
+AlphaZero 使用策略—价值网络与 PUCT 搜索，支持同样的棋盘大小和连珠规则。当前包用于本机推理，默认使用 CPU，权重已随目录提供。该扩展建议使用 64 位 Python 3.10～3.12。
+
+在项目根目录，用同一个 Python 环境安装扩展依赖并启动 GUI：
+
+```powershell
+python -m pip install -r gomoku_alphazero_v3/requirements.txt
+python main.py
+```
+
+点击“添加 AI 文件”，选择 `gomoku_alphazero_v3/gomoku_az.py`，再为黑方或白方选择该 AI。请保留整个 `gomoku_alphazero_v3/` 目录，入口依赖同目录下的 `az/` 推理代码与 `models/alphazero_v3/network_selected.pt` 权重。
+
+从项目根目录也可以直接调用：
+
+```python
+from gomoku_alphazero_v3.gomoku_az import GomokuAI
+
+ai = GomokuAI(player_id=1, board_size=15, win_length=5)
+board = [[0] * 15 for _ in range(15)]
+move = ai.get_move(board, last_opponent_move=None, time_limit=2.0)
+print(move)
+```
+
+每局、每个 AI 玩家创建一次实例，之后每回合复用。接口、依赖与时间控制的详细说明见 [AlphaZero README](gomoku_alphazero_v3/README.md)。
 
 ## 二、文件结构
 
@@ -64,6 +92,10 @@ python main.py
 | `ai_mcts_v1.py` | 独立的 MCTS/UCT 版本：局部候选、威胁感知 rollout 和时间预算 |
 | `ai_mcts_v2.py` | MCTS 优化分支：全盘战术检查、增量窗口、短 rollout 估值、UCT 先验及树复用 |
 | `random_ai.py` | 符合协议的随机测试对手 |
-| `requirements.txt` | 环境说明（无第三方 Python 依赖） |
+| [`gomoku_alphazero_v3/gomoku_az.py`](gomoku_alphazero_v3/gomoku_az.py) | AlphaZero 扩展入口，加载已选网络权重并调用 v3 搜索 |
+| `gomoku_alphazero_v3/az/` | AlphaZero 网络、编码、战术检查与树搜索实现 |
+| `gomoku_alphazero_v3/models/alphazero_v3/network_selected.pt` | AlphaZero 本机推理所用的网络权重 |
+| [`gomoku_alphazero_v3/requirements.txt`](gomoku_alphazero_v3/requirements.txt) | AlphaZero 扩展依赖：NumPy、PyTorch |
+| `requirements.txt` | 基础游戏、MiniMax 与传统 MCTS 的环境说明，无第三方 Python 依赖 |
 | `/assets` | Markdown 文档中的图像附件 |
 
