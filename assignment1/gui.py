@@ -29,12 +29,14 @@ class GomokuApp:
         self.root.configure(bg=BG)
         self.root.protocol("WM_DELETE_WINDOW", self.close)
         self.models = {
-            "正式版（即 MinimMax v4）": BASE_DIR / "gomoku_ai.py",
+            "正式版 · MiniMax v6": BASE_DIR / "gomoku_ai.py",
             "MiniMax v0": BASE_DIR / "ai_minimax_v0.py",
             "MiniMax v1 · 迭代加深": BASE_DIR / "ai_minimax_v1.py",
             "MiniMax v2 · 棋型评估": BASE_DIR / "ai_minimax_v2.py",
             "MiniMax v3 · 棋型调权": BASE_DIR / "ai_minimax_v3.py",
             "MiniMax v4 · PV/TT 排序": BASE_DIR / "ai_minimax_v4.py",
+            "MiniMax v5 · 增量威胁/PVS": BASE_DIR / "ai_minimax_v5.py",
+            "MiniMax v6 · 连续冲四/减深": BASE_DIR / "ai_minimax_v6.py",
             "MCTS/UCT v1": BASE_DIR / "ai_mcts_v1.py",
             "MCTS/UCT v2": BASE_DIR / "ai_mcts_v2.py",
             "随机 AI": BASE_DIR / "random_ai.py",

@@ -24,3 +24,6 @@ tune_weights.py
 tuning_report.md
 weight_tuning_report.md
 gomoku_ai_kuma.py
+adjacent_match_report.md
+compare_adjacent.py
+report_experiments_v6.py

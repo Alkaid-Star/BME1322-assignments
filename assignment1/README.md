@@ -2,9 +2,9 @@
 
 > 五子棋游戏程序运行在 `main.py`，支持 GUI 界面。已实现可配置规则的 人人 / 人机 / 机机对战。
 >
-> 最终AI算法版本为 **`gomoku_ai.py`**，与报告主评测版本**` ai_minimax_v4.py`** **内容完全一致**，只是为方便加载进行了改名。
+> 最终 AI 算法版本为 **`gomoku_ai.py`**，与 **`ai_minimax_v6.py` 内容完全一致**，可作为单文件独立加载。
 >
-> 按课程 PDF 整理的 Markdown 报告见 **[report.md](report.md)**，以 `ai_minimax_v4.py`为主评测版本，并对照评估函数、PV/TT 排序和 MCTS/UCT。
+> 按课程 PDF 整理的 Markdown 报告见 **[report.md](report.md)**。当前保留 MiniMax v0～v6，最终版本为 v6。
 >
 > **本文件不起到替代最终report的作用，仅作为如何使用和阅读本库的提示。**
 
@@ -41,7 +41,7 @@ python main.py
 - **人人对战**：双方轮流点击棋盘交点，黑方先行。
 - **人机对战**：可选择玩家执黑或执白，并选择对方的 AI。
 - **机机对战**：分别选择黑方与白方 AI，自动进行对局。
-- **AI 选择**：内置正式版（即MiniMax v4）、MiniMax v0/v1/v2/v3/v4、MCTS/UCT v1/v2 和随机 AI。选择“添加 AI 文件”仍可加载其他符合统一协议的 `.py` 文件。模型在新对局启动时初始化，黑白双方可分别选择。
+- **AI 选择**：默认选择正式版 MiniMax v6，另可选择 MiniMax v0～v6、MCTS/UCT v1/v2 和随机 AI。选择“添加 AI 文件”仍可加载其他符合统一协议的 `.py` 文件。模型在新对局启动时初始化，黑白双方可分别选择。
 - **暂停**：暂停后不开始下一步；已经计算中的 AI 会完成当前一步。
 - **重新开始 / 关闭窗口**：终止当前 AI 进程，旧对局的结果不会落入新棋盘。
 
@@ -53,14 +53,17 @@ python main.py
 | `gui.py` | 棋盘绘制、三种模式、AI 选择、对局状态与落子记录 |
 | `gomoku_game.py` | 与界面无关的游戏规则和状态 |
 | `ai_runner.py` | 动态加载 AI，管理每局实例、子进程与超时 |
-| `gomoku_ai.py` | 正式提交入口，与 v4 完全一致，GUI 默认 AI |
+| `gomoku_ai.py` | 正式提交入口，与 v6 完全一致，GUI 默认 AI |
 | `ai_minimax_v0.py` | 当前 MiniMax + Alpha-Beta baseline |
 | `ai_minimax_v1.py` | 可调深度和候选的迭代加深版本 |
 | `ai_minimax_v2.py` | 增强开放/封闭棋型与跳连评估的实验版本 |
 | `ai_minimax_v3.py` | 保留 v2 搜索框架、调节棋型相对权重的独立版本 |
 | `ai_minimax_v4.py` | 在 v3 上加入完整 PV 与仅用于排序的置换表，保持候选集合及评估权重 |
+| `ai_minimax_v5.py` | 增量威胁评估、TT 分数界、PVS 和安静搜索 |
+| `ai_minimax_v6.py` | 最终选定版本：增加连续冲四搜索与后段着法减深，调整候选数和安静搜索深度 |
 | `ai_mcts_v1.py` | 独立的 MCTS/UCT 版本：局部候选、威胁感知 rollout 和时间预算 |
 | `ai_mcts_v2.py` | MCTS 优化分支：全盘战术检查、增量窗口、短 rollout 估值、UCT 先验及树复用 |
 | `random_ai.py` | 符合协议的随机测试对手 |
 | `requirements.txt` | 环境说明（无第三方 Python 依赖） |
 | `/assets` | Markdown 文档中的图像附件 |
+
