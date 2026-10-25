@@ -7,5 +7,8 @@
 | 作业编号    | Topic                    | 目录                           | tag             |
 | ----------- | ------------------------ | ------------------------------ | --------------- |
 | assignment0 | 个人 AI 协作工作流       | [./assignment0](./assignment0) | assignment-zero |
-| assignment1 | 广义五子棋游戏与对抗搜索 | [./assignment1](./assignment1) | TBD             |
+| assignment1 | 广义五子棋游戏与对抗搜索 | [./assignment1](./assignment1) | N/A             |
+| assignment2 | ⼿写数字识别             | [./assignment2](./assignment2) | N/A             |
+
+
 

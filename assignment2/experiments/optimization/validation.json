@@ -1,0 +1,2629 @@
+{
+  "training_only": true,
+  "alpha": 1.0,
+  "splits": [
+    {
+      "seed": 20261021,
+      "training_size": 50000,
+      "validation_size": 10000,
+      "validation_indices_sha256": "9e0d1043e450386eadf1e7aeb310081b254a1e6f6122ac315b231c175a0dc99a"
+    },
+    {
+      "seed": 7,
+      "training_size": 50000,
+      "validation_size": 10000,
+      "validation_indices_sha256": "4c51211fd177d86da679c6cc9baf63f4ee5b60e628bfbe7ba0b6b86a8b5684d0"
+    },
+    {
+      "seed": 19,
+      "training_size": 50000,
+      "validation_size": 10000,
+      "validation_indices_sha256": "3ad9e888eae0cd47dcfcd71e52edc5fb3ab7694c613ed66972165148703e9359"
+    }
+  ],
+  "selection": "highest mean validation macro F1, then accuracy",
+  "manual_graphs": {
+    "vertical": [
+      [
+        -1
+      ],
+      [
+        -1
+      ],
+      [
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        2
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1
+      ],
+      [
+        -1
+      ],
+      [
+        -1
+      ]
+    ],
+    "horizontal": [
+      [
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1
+      ],
+      [
+        -1,
+        6
+      ],
+      [
+        -1,
+        7
+      ],
+      [
+        -1
+      ],
+      [
+        -1
+      ],
+      [
+        -1
+      ]
+    ],
+    "center_out": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        9
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        7
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        7
+      ],
+      [
+        -1
+      ],
+      [
+        -1
+      ],
+      [
+        -1
+      ]
+    ]
+  },
+  "candidates": {
+    "canvas/quantile3/vertical": {
+      "feature_mode": "canvas",
+      "binning": "quantile",
+      "target_bins": 3,
+      "dag": "vertical",
+      "folds": [
+        {
+          "accuracy": 0.6119,
+          "macro_precision": 0.6056975142181287,
+          "macro_recall": 0.6073566599340667,
+          "macro_f1": 0.6032493983827293,
+          "negative_log_likelihood": 1.2401522809663008,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.6127,
+          "macro_precision": 0.6064065982919494,
+          "macro_recall": 0.6080692517919195,
+          "macro_f1": 0.6039197121084717,
+          "negative_log_likelihood": 1.2241809026611206,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.6103,
+          "macro_precision": 0.6054653840581273,
+          "macro_recall": 0.6057709045215854,
+          "macro_f1": 0.6022400795456073,
+          "negative_log_likelihood": 1.227920913679914,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.6116333333333334,
+      "std_accuracy": 0.0012220201853215924,
+      "mean_macro_f1": 0.6031363966789361,
+      "std_macro_f1": 0.0008454989209654469,
+      "mean_negative_log_likelihood": 1.2307513657691118,
+      "std_negative_log_likelihood": 0.008353431960202254
+    },
+    "canvas/quantile3/horizontal": {
+      "feature_mode": "canvas",
+      "binning": "quantile",
+      "target_bins": 3,
+      "dag": "horizontal",
+      "folds": [
+        {
+          "accuracy": 0.5737,
+          "macro_precision": 0.5657150126037502,
+          "macro_recall": 0.568432340074157,
+          "macro_f1": 0.562870169130707,
+          "negative_log_likelihood": 1.385481088791608,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.5812,
+          "macro_precision": 0.5731344652815148,
+          "macro_recall": 0.5759796423066212,
+          "macro_f1": 0.5699093162473706,
+          "negative_log_likelihood": 1.3654228423860069,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.576,
+          "macro_precision": 0.5697210622599285,
+          "macro_recall": 0.5712565624718733,
+          "macro_f1": 0.5667192829523227,
+          "negative_log_likelihood": 1.3743856705581257,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.5769666666666667,
+      "std_accuracy": 0.0038423083339749853,
+      "mean_macro_f1": 0.5664995894434667,
+      "std_macro_f1": 0.003524712323138386,
+      "mean_negative_log_likelihood": 1.3750965339119137,
+      "std_negative_log_likelihood": 0.010048000161612853
+    },
+    "canvas/quantile3/center_out": {
+      "feature_mode": "canvas",
+      "binning": "quantile",
+      "target_bins": 3,
+      "dag": "center_out",
+      "folds": [
+        {
+          "accuracy": 0.5875,
+          "macro_precision": 0.5796329977951815,
+          "macro_recall": 0.5824083803540867,
+          "macro_f1": 0.5778566246554885,
+          "negative_log_likelihood": 1.3294971354545586,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.5924,
+          "macro_precision": 0.5844795641906015,
+          "macro_recall": 0.5872356268925345,
+          "macro_f1": 0.5824307108190058,
+          "negative_log_likelihood": 1.3190794510625132,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.5833,
+          "macro_precision": 0.5772671984683704,
+          "macro_recall": 0.578401249612891,
+          "macro_f1": 0.5750093657272942,
+          "negative_log_likelihood": 1.3326605325263312,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.5877333333333333,
+      "std_accuracy": 0.004554484969053397,
+      "mean_macro_f1": 0.5784322337339295,
+      "std_macro_f1": 0.0037440065572799898,
+      "mean_negative_log_likelihood": 1.3270790396811343,
+      "std_negative_log_likelihood": 0.0071061124258489095
+    },
+    "canvas/quantile4/vertical": {
+      "feature_mode": "canvas",
+      "binning": "quantile",
+      "target_bins": 4,
+      "dag": "vertical",
+      "folds": [
+        {
+          "accuracy": 0.6402,
+          "macro_precision": 0.6360656760215372,
+          "macro_recall": 0.6357743182758127,
+          "macro_f1": 0.6335087141909947,
+          "negative_log_likelihood": 1.1748003403332374,
+          "free_parameters": 829,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 4,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.646,
+          "macro_precision": 0.6411448359087254,
+          "macro_recall": 0.6419066208740648,
+          "macro_f1": 0.6396449258069878,
+          "negative_log_likelihood": 1.1608375668420663,
+          "free_parameters": 829,
+          "empty_parent_rows": 1,
+          "parent_rows_below_20": 3,
+          "seed": 7,
+          "n_states": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.6439,
+          "macro_precision": 0.6400349051676819,
+          "macro_recall": 0.6400526963916996,
+          "macro_f1": 0.6382357918187478,
+          "negative_log_likelihood": 1.148653694330498,
+          "free_parameters": 829,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 3,
+          "seed": 19,
+          "n_states": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "mean_accuracy": 0.6433666666666666,
+      "std_accuracy": 0.002936551265231619,
+      "mean_macro_f1": 0.6371298106055768,
+      "std_macro_f1": 0.003214135821955496,
+      "mean_negative_log_likelihood": 1.1614305338352673,
+      "std_negative_log_likelihood": 0.013083404820206895
+    },
+    "canvas/quantile4/horizontal": {
+      "feature_mode": "canvas",
+      "binning": "quantile",
+      "target_bins": 4,
+      "dag": "horizontal",
+      "folds": [
+        {
+          "accuracy": 0.5925,
+          "macro_precision": 0.5858435479319384,
+          "macro_recall": 0.5878507844970626,
+          "macro_f1": 0.5833362900797363,
+          "negative_log_likelihood": 1.3512624643548898,
+          "free_parameters": 829,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 3,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.6016,
+          "macro_precision": 0.5939161412004961,
+          "macro_recall": 0.5968581137705706,
+          "macro_f1": 0.5923961426962963,
+          "negative_log_likelihood": 1.3275957211940836,
+          "free_parameters": 829,
+          "empty_parent_rows": 1,
+          "parent_rows_below_20": 2,
+          "seed": 7,
+          "n_states": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.5964,
+          "macro_precision": 0.5900660576377007,
+          "macro_recall": 0.5919411212811494,
+          "macro_f1": 0.5881760135892742,
+          "negative_log_likelihood": 1.3187491480926234,
+          "free_parameters": 829,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 19,
+          "n_states": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "mean_accuracy": 0.5968333333333334,
+      "std_accuracy": 0.004565449959569518,
+      "mean_macro_f1": 0.5879694821217689,
+      "std_macro_f1": 0.00453345605402208,
+      "mean_negative_log_likelihood": 1.3325357778805322,
+      "std_negative_log_likelihood": 0.016810177085371043
+    },
+    "canvas/quantile4/center_out": {
+      "feature_mode": "canvas",
+      "binning": "quantile",
+      "target_bins": 4,
+      "dag": "center_out",
+      "folds": [
+        {
+          "accuracy": 0.6172,
+          "macro_precision": 0.6116122636039343,
+          "macro_recall": 0.6126270709421163,
+          "macro_f1": 0.6097776135089865,
+          "negative_log_likelihood": 1.2823810677651053,
+          "free_parameters": 1099,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.6198,
+          "macro_precision": 0.6123880065117239,
+          "macro_recall": 0.6150614667148144,
+          "macro_f1": 0.6116286815702697,
+          "negative_log_likelihood": 1.2706041288647099,
+          "free_parameters": 1099,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.6147,
+          "macro_precision": 0.609296297447834,
+          "macro_recall": 0.610172975113144,
+          "macro_f1": 0.60775343759635,
+          "negative_log_likelihood": 1.2589392909941213,
+          "free_parameters": 1099,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 19,
+          "n_states": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "mean_accuracy": 0.6172333333333334,
+      "std_accuracy": 0.0025501633934580186,
+      "mean_macro_f1": 0.6097199108918687,
+      "std_macro_f1": 0.0019382662764354404,
+      "mean_negative_log_likelihood": 1.2706414958746455,
+      "std_negative_log_likelihood": 0.011720933058644913
+    },
+    "canvas/zero_aware3/vertical": {
+      "feature_mode": "canvas",
+      "binning": "zero_aware",
+      "target_bins": 3,
+      "dag": "vertical",
+      "folds": [
+        {
+          "accuracy": 0.6135,
+          "macro_precision": 0.6075398391202613,
+          "macro_recall": 0.6088592435194612,
+          "macro_f1": 0.60493564031153,
+          "negative_log_likelihood": 1.234059382636572,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.6195,
+          "macro_precision": 0.6139139998043234,
+          "macro_recall": 0.6149639973344687,
+          "macro_f1": 0.6112235442672643,
+          "negative_log_likelihood": 1.2090591456296842,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.6125,
+          "macro_precision": 0.6077259855705457,
+          "macro_recall": 0.6080033905069161,
+          "macro_f1": 0.6047639846446327,
+          "negative_log_likelihood": 1.220388818581433,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.6151666666666668,
+      "std_accuracy": 0.0037859388972001857,
+      "mean_macro_f1": 0.6069743897411423,
+      "std_macro_f1": 0.003680876533808457,
+      "mean_negative_log_likelihood": 1.2211691156158964,
+      "std_negative_log_likelihood": 0.012518370908254589
+    },
+    "canvas/zero_aware3/horizontal": {
+      "feature_mode": "canvas",
+      "binning": "zero_aware",
+      "target_bins": 3,
+      "dag": "horizontal",
+      "folds": [
+        {
+          "accuracy": 0.5746,
+          "macro_precision": 0.5669447847792507,
+          "macro_recall": 0.5694317975450046,
+          "macro_f1": 0.5638249714008212,
+          "negative_log_likelihood": 1.387163385360758,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.5801,
+          "macro_precision": 0.5716369123774339,
+          "macro_recall": 0.5748948340911674,
+          "macro_f1": 0.5690320904174766,
+          "negative_log_likelihood": 1.3557819324616143,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.5768,
+          "macro_precision": 0.5693745211338724,
+          "macro_recall": 0.5719931972284897,
+          "macro_f1": 0.5673009122641749,
+          "negative_log_likelihood": 1.3650737088634204,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.5771666666666667,
+      "std_accuracy": 0.002768272626265916,
+      "mean_macro_f1": 0.5667193246941576,
+      "std_macro_f1": 0.002651830535611678,
+      "mean_negative_log_likelihood": 1.369339675561931,
+      "std_negative_log_likelihood": 0.016119793746195783
+    },
+    "canvas/zero_aware3/center_out": {
+      "feature_mode": "canvas",
+      "binning": "zero_aware",
+      "target_bins": 3,
+      "dag": "center_out",
+      "folds": [
+        {
+          "accuracy": 0.5891,
+          "macro_precision": 0.5813271278144964,
+          "macro_recall": 0.5842333243795859,
+          "macro_f1": 0.5795461646365075,
+          "negative_log_likelihood": 1.3296866534086929,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.5961,
+          "macro_precision": 0.5883749934818976,
+          "macro_recall": 0.5910834752883857,
+          "macro_f1": 0.5862955203689721,
+          "negative_log_likelihood": 1.3082410637290025,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.5915,
+          "macro_precision": 0.5846993588758229,
+          "macro_recall": 0.5867200741582185,
+          "macro_f1": 0.5829796628575235,
+          "negative_log_likelihood": 1.32234208384134,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.5922333333333333,
+      "std_accuracy": 0.003557152419187756,
+      "mean_macro_f1": 0.5829404492876678,
+      "std_macro_f1": 0.00337484873422259,
+      "mean_negative_log_likelihood": 1.3200899336596785,
+      "std_negative_log_likelihood": 0.010898736830843237
+    },
+    "bbox/quantile3/vertical": {
+      "feature_mode": "bbox",
+      "binning": "quantile",
+      "target_bins": 3,
+      "dag": "vertical",
+      "folds": [
+        {
+          "accuracy": 0.7105,
+          "macro_precision": 0.7137232949420935,
+          "macro_recall": 0.709854252459561,
+          "macro_f1": 0.7112802733114638,
+          "negative_log_likelihood": 0.8733198795242108,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7123,
+          "macro_precision": 0.713197559512079,
+          "macro_recall": 0.7116698986271885,
+          "macro_f1": 0.7121508772133323,
+          "negative_log_likelihood": 0.8606855524417079,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7105,
+          "macro_precision": 0.711911943143842,
+          "macro_recall": 0.7094019128801633,
+          "macro_f1": 0.7102569649285763,
+          "negative_log_likelihood": 0.8725756760571918,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7111000000000001,
+      "std_accuracy": 0.0010392304845413401,
+      "mean_macro_f1": 0.7112293718177908,
+      "std_macro_f1": 0.0009479816227812791,
+      "mean_negative_log_likelihood": 0.8688603693410367,
+      "std_negative_log_likelihood": 0.007089371143003183
+    },
+    "bbox/quantile3/horizontal": {
+      "feature_mode": "bbox",
+      "binning": "quantile",
+      "target_bins": 3,
+      "dag": "horizontal",
+      "folds": [
+        {
+          "accuracy": 0.7043,
+          "macro_precision": 0.7096490041336063,
+          "macro_recall": 0.7027324435177922,
+          "macro_f1": 0.7048753650432359,
+          "negative_log_likelihood": 0.9099804444539764,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7028,
+          "macro_precision": 0.7075441577370284,
+          "macro_recall": 0.7010354233810058,
+          "macro_f1": 0.7031379678785825,
+          "negative_log_likelihood": 0.9107807173206869,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.6957,
+          "macro_precision": 0.7014612490950609,
+          "macro_recall": 0.6937837390592649,
+          "macro_f1": 0.696120481237432,
+          "negative_log_likelihood": 0.935711143037047,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7009333333333334,
+      "std_accuracy": 0.004593836450433722,
+      "mean_macro_f1": 0.7013779380530835,
+      "std_macro_f1": 0.004635221284174746,
+      "mean_negative_log_likelihood": 0.9188241016039035,
+      "std_negative_log_likelihood": 0.014630079816557047
+    },
+    "bbox/quantile3/center_out": {
+      "feature_mode": "bbox",
+      "binning": "quantile",
+      "target_bins": 3,
+      "dag": "center_out",
+      "folds": [
+        {
+          "accuracy": 0.7144,
+          "macro_precision": 0.7181090889065439,
+          "macro_recall": 0.7127075085191681,
+          "macro_f1": 0.7142454006313053,
+          "negative_log_likelihood": 0.8748400285686377,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7153,
+          "macro_precision": 0.7176102764725177,
+          "macro_recall": 0.7135135869907141,
+          "macro_f1": 0.7147646668944494,
+          "negative_log_likelihood": 0.8750883631209389,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7073,
+          "macro_precision": 0.7106034942788227,
+          "macro_recall": 0.7055429979049181,
+          "macro_f1": 0.7069363124601267,
+          "negative_log_likelihood": 0.8988545754395345,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7123333333333334,
+      "std_accuracy": 0.0043821608064211134,
+      "mean_macro_f1": 0.7119821266619605,
+      "std_macro_f1": 0.0043775095753842115,
+      "mean_negative_log_likelihood": 0.8829276557097036,
+      "std_negative_log_likelihood": 0.013793675963020955
+    },
+    "bbox/quantile4/vertical": {
+      "feature_mode": "bbox",
+      "binning": "quantile",
+      "target_bins": 4,
+      "dag": "vertical",
+      "folds": [
+        {
+          "accuracy": 0.7539,
+          "macro_precision": 0.7558493995935691,
+          "macro_recall": 0.7528299129363906,
+          "macro_f1": 0.7539900333750506,
+          "negative_log_likelihood": 0.748640536324209,
+          "free_parameters": 909,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 20261021,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.7565,
+          "macro_precision": 0.7575519630863776,
+          "macro_recall": 0.7552859553044724,
+          "macro_f1": 0.7562504145430895,
+          "negative_log_likelihood": 0.7303317245175446,
+          "free_parameters": 909,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 7,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.7523,
+          "macro_precision": 0.7525558373503665,
+          "macro_recall": 0.7508923969492708,
+          "macro_f1": 0.7515033586111234,
+          "negative_log_likelihood": 0.761371783379079,
+          "free_parameters": 909,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 19,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7542333333333332,
+      "std_accuracy": 0.002119748412744606,
+      "mean_macro_f1": 0.7539146021764211,
+      "std_macro_f1": 0.0023744267528392348,
+      "mean_negative_log_likelihood": 0.7467813480736109,
+      "std_negative_log_likelihood": 0.015603324941987571
+    },
+    "bbox/quantile4/horizontal": {
+      "feature_mode": "bbox",
+      "binning": "quantile",
+      "target_bins": 4,
+      "dag": "horizontal",
+      "folds": [
+        {
+          "accuracy": 0.738,
+          "macro_precision": 0.7430613386049838,
+          "macro_recall": 0.7363983877348831,
+          "macro_f1": 0.7384851184742651,
+          "negative_log_likelihood": 0.8111114670335678,
+          "free_parameters": 909,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 20261021,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.7329,
+          "macro_precision": 0.7360350751253495,
+          "macro_recall": 0.7309815106608089,
+          "macro_f1": 0.7326325050062101,
+          "negative_log_likelihood": 0.8042555971943603,
+          "free_parameters": 909,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 7,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.7321,
+          "macro_precision": 0.7372136657514432,
+          "macro_recall": 0.7302129817851898,
+          "macro_f1": 0.732312325433176,
+          "negative_log_likelihood": 0.8274325000185636,
+          "free_parameters": 909,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 19,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7343333333333333,
+      "std_accuracy": 0.0032005207909547094,
+      "mean_macro_f1": 0.7344766496378838,
+      "std_macro_f1": 0.003475125256581044,
+      "mean_negative_log_likelihood": 0.8142665214154974,
+      "std_negative_log_likelihood": 0.0119062161178663
+    },
+    "bbox/quantile4/center_out": {
+      "feature_mode": "bbox",
+      "binning": "quantile",
+      "target_bins": 4,
+      "dag": "center_out",
+      "folds": [
+        {
+          "accuracy": 0.7495,
+          "macro_precision": 0.7528316110695882,
+          "macro_recall": 0.7479515032505685,
+          "macro_f1": 0.7494230461345655,
+          "negative_log_likelihood": 0.7717751061642408,
+          "free_parameters": 1179,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.7528,
+          "macro_precision": 0.7539956940322856,
+          "macro_recall": 0.7510080548066229,
+          "macro_f1": 0.7519624492015917,
+          "negative_log_likelihood": 0.7603956016540514,
+          "free_parameters": 1179,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "accuracy": 0.7454,
+          "macro_precision": 0.7480315107664428,
+          "macro_recall": 0.7434864962877343,
+          "macro_f1": 0.7447501737629634,
+          "negative_log_likelihood": 0.7880373967320574,
+          "free_parameters": 1179,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 19,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7492333333333333,
+      "std_accuracy": 0.0037072002014099025,
+      "mean_macro_f1": 0.7487118896997069,
+      "std_macro_f1": 0.003658351658437311,
+      "mean_negative_log_likelihood": 0.7734027015167833,
+      "std_negative_log_likelihood": 0.013892588267034066
+    },
+    "bbox/zero_aware3/vertical": {
+      "feature_mode": "bbox",
+      "binning": "zero_aware",
+      "target_bins": 3,
+      "dag": "vertical",
+      "folds": [
+        {
+          "accuracy": 0.7105,
+          "macro_precision": 0.7137232949420935,
+          "macro_recall": 0.709854252459561,
+          "macro_f1": 0.7112802733114638,
+          "negative_log_likelihood": 0.8733198795242108,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7123,
+          "macro_precision": 0.713197559512079,
+          "macro_recall": 0.7116698986271885,
+          "macro_f1": 0.7121508772133323,
+          "negative_log_likelihood": 0.8606855524417079,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7105,
+          "macro_precision": 0.711911943143842,
+          "macro_recall": 0.7094019128801633,
+          "macro_f1": 0.7102569649285763,
+          "negative_log_likelihood": 0.8725756760571918,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7111000000000001,
+      "std_accuracy": 0.0010392304845413401,
+      "mean_macro_f1": 0.7112293718177908,
+      "std_macro_f1": 0.0009479816227812791,
+      "mean_negative_log_likelihood": 0.8688603693410367,
+      "std_negative_log_likelihood": 0.007089371143003183
+    },
+    "bbox/zero_aware3/horizontal": {
+      "feature_mode": "bbox",
+      "binning": "zero_aware",
+      "target_bins": 3,
+      "dag": "horizontal",
+      "folds": [
+        {
+          "accuracy": 0.7043,
+          "macro_precision": 0.7096490041336063,
+          "macro_recall": 0.7027324435177922,
+          "macro_f1": 0.7048753650432359,
+          "negative_log_likelihood": 0.9099804444539764,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7028,
+          "macro_precision": 0.7075441577370284,
+          "macro_recall": 0.7010354233810058,
+          "macro_f1": 0.7031379678785825,
+          "negative_log_likelihood": 0.9107807173206869,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.6957,
+          "macro_precision": 0.7014612490950609,
+          "macro_recall": 0.6937837390592649,
+          "macro_f1": 0.696120481237432,
+          "negative_log_likelihood": 0.935711143037047,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7009333333333334,
+      "std_accuracy": 0.004593836450433722,
+      "mean_macro_f1": 0.7013779380530835,
+      "std_macro_f1": 0.004635221284174746,
+      "mean_negative_log_likelihood": 0.9188241016039035,
+      "std_negative_log_likelihood": 0.014630079816557047
+    },
+    "bbox/zero_aware3/center_out": {
+      "feature_mode": "bbox",
+      "binning": "zero_aware",
+      "target_bins": 3,
+      "dag": "center_out",
+      "folds": [
+        {
+          "accuracy": 0.7144,
+          "macro_precision": 0.7181090889065439,
+          "macro_recall": 0.7127075085191681,
+          "macro_f1": 0.7142454006313053,
+          "negative_log_likelihood": 0.8748400285686377,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7153,
+          "macro_precision": 0.7176102764725177,
+          "macro_recall": 0.7135135869907141,
+          "macro_f1": 0.7147646668944494,
+          "negative_log_likelihood": 0.8750883631209389,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7073,
+          "macro_precision": 0.7106034942788227,
+          "macro_recall": 0.7055429979049181,
+          "macro_f1": 0.7069363124601267,
+          "negative_log_likelihood": 0.8988545754395345,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7123333333333334,
+      "std_accuracy": 0.0043821608064211134,
+      "mean_macro_f1": 0.7119821266619605,
+      "std_macro_f1": 0.0043775095753842115,
+      "mean_negative_log_likelihood": 0.8829276557097036,
+      "std_negative_log_likelihood": 0.013793675963020955
+    },
+    "bbox_topology/quantile3/vertical": {
+      "feature_mode": "bbox_topology",
+      "binning": "quantile",
+      "target_bins": 3,
+      "dag": "vertical",
+      "folds": [
+        {
+          "accuracy": 0.7775,
+          "macro_precision": 0.7763731786189635,
+          "macro_recall": 0.7759586876703236,
+          "macro_f1": 0.7757963019499626,
+          "negative_log_likelihood": 0.6968700136948864,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7719,
+          "macro_precision": 0.7707732650540705,
+          "macro_recall": 0.7704090466749923,
+          "macro_f1": 0.7703624389828646,
+          "negative_log_likelihood": 0.6909644437154946,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7677,
+          "macro_precision": 0.7668630850524428,
+          "macro_recall": 0.765848510282679,
+          "macro_f1": 0.7658813399437288,
+          "negative_log_likelihood": 0.7032237062124285,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7723666666666666,
+      "std_accuracy": 0.004916638417997904,
+      "mean_macro_f1": 0.770680026958852,
+      "std_macro_f1": 0.00496510468048098,
+      "mean_negative_log_likelihood": 0.6970193878742698,
+      "std_negative_log_likelihood": 0.0061309961446964064
+    },
+    "bbox_topology/quantile3/horizontal": {
+      "feature_mode": "bbox_topology",
+      "binning": "quantile",
+      "target_bins": 3,
+      "dag": "horizontal",
+      "folds": [
+        {
+          "accuracy": 0.7729,
+          "macro_precision": 0.7735397527762331,
+          "macro_recall": 0.7704412344351186,
+          "macro_f1": 0.77063111894979,
+          "negative_log_likelihood": 0.7222189542756079,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7682,
+          "macro_precision": 0.7673749337481313,
+          "macro_recall": 0.7655960884356254,
+          "macro_f1": 0.7655985296676866,
+          "negative_log_likelihood": 0.7237607449712639,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7629,
+          "macro_precision": 0.7620895802749326,
+          "macro_recall": 0.7601889297064462,
+          "macro_f1": 0.7599904426817506,
+          "negative_log_likelihood": 0.7421568034538294,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7680000000000001,
+      "std_accuracy": 0.005002999100539599,
+      "mean_macro_f1": 0.7654066970997424,
+      "std_macro_f1": 0.005322931303417027,
+      "mean_negative_log_likelihood": 0.7293788342335671,
+      "std_negative_log_likelihood": 0.011092864944764348
+    },
+    "bbox_topology/quantile3/center_out": {
+      "feature_mode": "bbox_topology",
+      "binning": "quantile",
+      "target_bins": 3,
+      "dag": "center_out",
+      "folds": [
+        {
+          "accuracy": 0.7835,
+          "macro_precision": 0.7834081458764379,
+          "macro_recall": 0.7810609442062683,
+          "macro_f1": 0.7809530256004699,
+          "negative_log_likelihood": 0.6940379949305322,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7778,
+          "macro_precision": 0.776680661095648,
+          "macro_recall": 0.7753649711765118,
+          "macro_f1": 0.775276764362603,
+          "negative_log_likelihood": 0.6951328097352769,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7725,
+          "macro_precision": 0.7710738206660517,
+          "macro_recall": 0.7699917748723533,
+          "macro_f1": 0.7696157349284118,
+          "negative_log_likelihood": 0.7137998035773182,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7779333333333334,
+      "std_accuracy": 0.005501211987674478,
+      "mean_macro_f1": 0.7752818416304949,
+      "std_macro_f1": 0.005668647041373311,
+      "mean_negative_log_likelihood": 0.7009902027477092,
+      "std_negative_log_likelihood": 0.011106937468294923
+    },
+    "bbox_topology/quantile4/vertical": {
+      "feature_mode": "bbox_topology",
+      "binning": "quantile",
+      "target_bins": 4,
+      "dag": "vertical",
+      "folds": [
+        {
+          "accuracy": 0.8138,
+          "macro_precision": 0.8128390093336266,
+          "macro_recall": 0.8120683406932553,
+          "macro_f1": 0.8122021572705048,
+          "negative_log_likelihood": 0.5960843599489093,
+          "free_parameters": 899,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 20261021,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.8072,
+          "macro_precision": 0.8061526113794427,
+          "macro_recall": 0.805239015056126,
+          "macro_f1": 0.8054168694255793,
+          "negative_log_likelihood": 0.5897514026712236,
+          "free_parameters": 899,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 7,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.8092,
+          "macro_precision": 0.8079010260643005,
+          "macro_recall": 0.8077354112846225,
+          "macro_f1": 0.8075441638478248,
+          "negative_log_likelihood": 0.6084799037659335,
+          "free_parameters": 899,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 19,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.8100666666666667,
+      "std_accuracy": 0.003384277372399181,
+      "mean_macro_f1": 0.808387730181303,
+      "std_macro_f1": 0.003470408607621988,
+      "mean_negative_log_likelihood": 0.5981052221286888,
+      "std_negative_log_likelihood": 0.009526389729372038
+    },
+    "bbox_topology/quantile4/horizontal": {
+      "feature_mode": "bbox_topology",
+      "binning": "quantile",
+      "target_bins": 4,
+      "dag": "horizontal",
+      "folds": [
+        {
+          "accuracy": 0.7954,
+          "macro_precision": 0.7959057275152563,
+          "macro_recall": 0.7929876604491526,
+          "macro_f1": 0.7933922575852377,
+          "negative_log_likelihood": 0.6415381575420822,
+          "free_parameters": 899,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 2,
+          "seed": 20261021,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7906,
+          "macro_precision": 0.7909822252996219,
+          "macro_recall": 0.7879886451029492,
+          "macro_f1": 0.7885214469082331,
+          "negative_log_likelihood": 0.6437312231691114,
+          "free_parameters": 899,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 7,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7944,
+          "macro_precision": 0.7945809750289443,
+          "macro_recall": 0.7921962208107072,
+          "macro_f1": 0.7923674375086543,
+          "negative_log_likelihood": 0.6486826048318388,
+          "free_parameters": 899,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 19,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7934666666666667,
+      "std_accuracy": 0.002532455988429692,
+      "mean_macro_f1": 0.7914270473340417,
+      "std_macro_f1": 0.002567966008962425,
+      "mean_negative_log_likelihood": 0.6446506618476775,
+      "std_negative_log_likelihood": 0.003659891717217897
+    },
+    "bbox_topology/quantile4/center_out": {
+      "feature_mode": "bbox_topology",
+      "binning": "quantile",
+      "target_bins": 4,
+      "dag": "center_out",
+      "folds": [
+        {
+          "accuracy": 0.8083,
+          "macro_precision": 0.8085240030274633,
+          "macro_recall": 0.8060760178632848,
+          "macro_f1": 0.806308608665284,
+          "negative_log_likelihood": 0.6091272067117751,
+          "free_parameters": 1169,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.8039,
+          "macro_precision": 0.8036820260947168,
+          "macro_recall": 0.8015126476294334,
+          "macro_f1": 0.8018489150044283,
+          "negative_log_likelihood": 0.6089888928012759,
+          "free_parameters": 1169,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.8031,
+          "macro_precision": 0.8026135391477556,
+          "macro_recall": 0.800988861348241,
+          "macro_f1": 0.8010408683211583,
+          "negative_log_likelihood": 0.6188836156783947,
+          "free_parameters": 1169,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 1,
+          "seed": 19,
+          "n_states": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.8051,
+      "std_accuracy": 0.002800000000000009,
+      "mean_macro_f1": 0.8030661306636236,
+      "std_macro_f1": 0.0028369847645034786,
+      "mean_negative_log_likelihood": 0.6123332383971486,
+      "std_negative_log_likelihood": 0.005673214660089844
+    },
+    "bbox_topology/zero_aware3/vertical": {
+      "feature_mode": "bbox_topology",
+      "binning": "zero_aware",
+      "target_bins": 3,
+      "dag": "vertical",
+      "folds": [
+        {
+          "accuracy": 0.7775,
+          "macro_precision": 0.7763731786189635,
+          "macro_recall": 0.7759586876703236,
+          "macro_f1": 0.7757963019499626,
+          "negative_log_likelihood": 0.6968700136948864,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7719,
+          "macro_precision": 0.7707732650540705,
+          "macro_recall": 0.7704090466749923,
+          "macro_f1": 0.7703624389828646,
+          "negative_log_likelihood": 0.6909644437154946,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7677,
+          "macro_precision": 0.7668630850524428,
+          "macro_recall": 0.765848510282679,
+          "macro_f1": 0.7658813399437288,
+          "negative_log_likelihood": 0.7032237062124285,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7723666666666666,
+      "std_accuracy": 0.004916638417997904,
+      "mean_macro_f1": 0.770680026958852,
+      "std_macro_f1": 0.00496510468048098,
+      "mean_negative_log_likelihood": 0.6970193878742698,
+      "std_negative_log_likelihood": 0.0061309961446964064
+    },
+    "bbox_topology/zero_aware3/horizontal": {
+      "feature_mode": "bbox_topology",
+      "binning": "zero_aware",
+      "target_bins": 3,
+      "dag": "horizontal",
+      "folds": [
+        {
+          "accuracy": 0.7729,
+          "macro_precision": 0.7735397527762331,
+          "macro_recall": 0.7704412344351186,
+          "macro_f1": 0.77063111894979,
+          "negative_log_likelihood": 0.7222189542756079,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7682,
+          "macro_precision": 0.7673749337481313,
+          "macro_recall": 0.7655960884356254,
+          "macro_f1": 0.7655985296676866,
+          "negative_log_likelihood": 0.7237607449712639,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7629,
+          "macro_precision": 0.7620895802749326,
+          "macro_recall": 0.7601889297064462,
+          "macro_f1": 0.7599904426817506,
+          "negative_log_likelihood": 0.7421568034538294,
+          "free_parameters": 489,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7680000000000001,
+      "std_accuracy": 0.005002999100539599,
+      "mean_macro_f1": 0.7654066970997424,
+      "std_macro_f1": 0.005322931303417027,
+      "mean_negative_log_likelihood": 0.7293788342335671,
+      "std_negative_log_likelihood": 0.011092864944764348
+    },
+    "bbox_topology/zero_aware3/center_out": {
+      "feature_mode": "bbox_topology",
+      "binning": "zero_aware",
+      "target_bins": 3,
+      "dag": "center_out",
+      "folds": [
+        {
+          "accuracy": 0.7835,
+          "macro_precision": 0.7834081458764379,
+          "macro_recall": 0.7810609442062683,
+          "macro_f1": 0.7809530256004699,
+          "negative_log_likelihood": 0.6940379949305322,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 20261021,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7778,
+          "macro_precision": 0.776680661095648,
+          "macro_recall": 0.7753649711765118,
+          "macro_f1": 0.775276764362603,
+          "negative_log_likelihood": 0.6951328097352769,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 7,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "accuracy": 0.7725,
+          "macro_precision": 0.7710738206660517,
+          "macro_recall": 0.7699917748723533,
+          "macro_f1": 0.7696157349284118,
+          "negative_log_likelihood": 0.7137998035773182,
+          "free_parameters": 609,
+          "empty_parent_rows": 0,
+          "parent_rows_below_20": 0,
+          "seed": 19,
+          "n_states": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mean_accuracy": 0.7779333333333334,
+      "std_accuracy": 0.005501211987674478,
+      "mean_macro_f1": 0.7752818416304949,
+      "std_macro_f1": 0.005668647041373311,
+      "mean_negative_log_likelihood": 0.7009902027477092,
+      "std_negative_log_likelihood": 0.011106937468294923
+    }
+  },
+  "ranking": [
+    "bbox_topology/quantile4/vertical",
+    "bbox_topology/quantile4/center_out",
+    "bbox_topology/quantile4/horizontal",
+    "bbox_topology/quantile3/center_out",
+    "bbox_topology/zero_aware3/center_out",
+    "bbox_topology/quantile3/vertical",
+    "bbox_topology/zero_aware3/vertical",
+    "bbox_topology/quantile3/horizontal",
+    "bbox_topology/zero_aware3/horizontal",
+    "bbox/quantile4/vertical",
+    "bbox/quantile4/center_out",
+    "bbox/quantile4/horizontal",
+    "bbox/quantile3/center_out",
+    "bbox/zero_aware3/center_out",
+    "bbox/quantile3/vertical",
+    "bbox/zero_aware3/vertical",
+    "bbox/quantile3/horizontal",
+    "bbox/zero_aware3/horizontal",
+    "canvas/quantile4/vertical",
+    "canvas/quantile4/center_out",
+    "canvas/zero_aware3/vertical",
+    "canvas/quantile3/vertical",
+    "canvas/quantile4/horizontal",
+    "canvas/zero_aware3/center_out",
+    "canvas/quantile3/center_out",
+    "canvas/zero_aware3/horizontal",
+    "canvas/quantile3/horizontal"
+  ],
+  "selected": "bbox_topology/quantile4/vertical",
+  "ablation_selected_features_independent": [
+    {
+      "accuracy": 0.7794,
+      "macro_precision": 0.7792775949456405,
+      "macro_recall": 0.7767294884062357,
+      "macro_f1": 0.7771334166862097,
+      "negative_log_likelihood": 0.7000660581669297,
+      "free_parameters": 359,
+      "empty_parent_rows": 0,
+      "parent_rows_below_20": 0
+    },
+    {
+      "accuracy": 0.7719,
+      "macro_precision": 0.7712393422652697,
+      "macro_recall": 0.768830215578205,
+      "macro_f1": 0.7693660220936834,
+      "negative_log_likelihood": 0.6982329823369908,
+      "free_parameters": 359,
+      "empty_parent_rows": 0,
+      "parent_rows_below_20": 0
+    },
+    {
+      "accuracy": 0.776,
+      "macro_precision": 0.7751639127630465,
+      "macro_recall": 0.7730919528360595,
+      "macro_f1": 0.7732170890313155,
+      "negative_log_likelihood": 0.7057539735483892,
+      "free_parameters": 359,
+      "empty_parent_rows": 0,
+      "parent_rows_below_20": 0
+    }
+  ]
+}
