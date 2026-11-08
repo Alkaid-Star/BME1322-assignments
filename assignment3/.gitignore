@@ -1,0 +1,17 @@
+# Course-provided inputs: keep local originals; graders provide their own copies.
+/glucose_env.py
+/sanity_check.py
+/Blood Glucose Management Agent (Assignment - 3).pdf
+
+# Local editor settings and generated Python bytecode.
+/.vscode/
+__pycache__/
+*.py[cod]
+
+# Temporary rendered pages, run logs, and reproducible experiment records.
+/tmp/
+/results/
+
+report_builder.py
+
+# Keep source files, Markdown reports, figures/, and optional report.pdf eligible.

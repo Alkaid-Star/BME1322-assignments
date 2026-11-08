@@ -1,0 +1,8 @@
+# Local editor settings and Python bytecode, including files at repository root.
+/.vscode/
+__pycache__/
+*.py[cod]
+
+# Assignment 3 course-provided inputs, if placed beside assignment3/.
+/glucose_env.py
+/sanity_check.py

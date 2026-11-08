@@ -1,0 +1,4 @@
+# Algorithms, data collection, and tests use only the Python standard library.
+# Plotting dependencies (no reinforcement-learning or planning libraries):
+numpy>=1.24
+matplotlib>=3.7

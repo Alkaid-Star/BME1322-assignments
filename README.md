@@ -9,6 +9,7 @@
 | assignment0 | 个人 AI 协作工作流       | [./assignment0](./assignment0) | assignment-zero |
 | assignment1 | 广义五子棋游戏与对抗搜索 | [./assignment1](./assignment1) | N/A             |
 | assignment2 | ⼿写数字识别             | [./assignment2](./assignment2) | N/A             |
+| assignment3 | ⾎糖调控智能体           | [./assignment3](./assignment3) | N/A             |
 
 
 
