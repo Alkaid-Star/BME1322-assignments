@@ -10,6 +10,7 @@
 | assignment1 | 广义五子棋游戏与对抗搜索 | [./assignment1](./assignment1) | N/A             |
 | assignment2 | ⼿写数字识别             | [./assignment2](./assignment2) | N/A             |
 | assignment3 | ⾎糖调控智能体           | [./assignment3](./assignment3) | N/A             |
+| assignment4 | 医学数据的分类与回归     | [./assignment4](./assignment4) | N/A             |
 
 
 
