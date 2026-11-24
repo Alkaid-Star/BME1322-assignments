@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "recomputed_metric_count": 1578,
+  "max_saved_metric_difference": 0,
+  "reproduction_metric_count": 19,
+  "reproduction_max_delta": 4.954115672139991e-07,
+  "input_hashes_unchanged": true,
+  "report_links_valid": true
+}

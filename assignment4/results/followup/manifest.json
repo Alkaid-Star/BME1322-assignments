@@ -1,0 +1,44 @@
+{
+  "rbf_best": "C=30 gamma=0.003",
+  "rbf_metrics": {
+    "accuracy": 0.8381420765027322,
+    "precision": 0.8439049919484702,
+    "recall": 0.7984126984126985,
+    "f1": 0.8182819614462616,
+    "auc": 0.9117659732243066,
+    "specificity": 0.8723484848484848,
+    "precision_negative": 0.8386269808708139,
+    "f1_negative": 0.85375579401131,
+    "auc_negative": 0.9117659732243066,
+    "hard_auc": 0.8353805916305916,
+    "train_auc": 0.9304423438011226,
+    "train_accuracy": 0.8638608305274971
+  },
+  "C_grid": [
+    10,
+    30,
+    100,
+    300,
+    1000,
+    3000,
+    10000
+  ],
+  "gamma_grid": [
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+  ],
+  "linear_auc": 0.9111599627224628,
+  "bootstrap_repetitions": 30,
+  "date": "2026-11-23",
+  "inputs": {
+    "baselines.py": "c1110920860e1a0d6f9d6c83244172a266784667d085c6d43c8435e3537fbc39",
+    "heart_cleveland.csv": "953d45066c221ee00cf8de72cfa4ab2086eb4e231fef6dda8fc3051b17840e61",
+    "README.md": "0e20a5fa0c13b2f99f1af72a4e21a83157755c136c84787dc68e65151ae1f1de",
+    "splits.json": "de439daddfaa833a8badff06f5587d00901fd3dc459527a0c680cee09e7f1537"
+  }
+}

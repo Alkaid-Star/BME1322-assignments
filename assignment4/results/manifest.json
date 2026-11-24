@@ -1,0 +1,46 @@
+{
+  "python": "3.13.12",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "sklearn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "seed": 42,
+  "single_split_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "inputs": {
+    "baselines.py": "c1110920860e1a0d6f9d6c83244172a266784667d085c6d43c8435e3537fbc39",
+    "heart_cleveland.csv": "953d45066c221ee00cf8de72cfa4ab2086eb4e231fef6dda8fc3051b17840e61",
+    "README.md": "0e20a5fa0c13b2f99f1af72a4e21a83157755c136c84787dc68e65151ae1f1de",
+    "splits.json": "de439daddfaa833a8badff06f5587d00901fd3dc459527a0c680cee09e7f1537"
+  },
+  "max_reproduction_delta": 4.954115672139991e-07,
+  "fixed_fold_sizes": [
+    61,
+    61,
+    61,
+    60,
+    60
+  ],
+  "class_selection": "mean fold AUC",
+  "regression_selection": "mean fold R2",
+  "source_hashes": {
+    "ablations.py": "57c99f19e9175743d8743102a0ebfec356a792e3b86bd9f81b3733ad626544ad",
+    "classify.py": "232a070361fa641f662b0090ae99e61298d3b823066ed47932beaa53251304cb",
+    "common.py": "a74e79d274e23b7735a515ea21880d9e84905e2c66d482b8a4ce7d5292c8d797",
+    "main.py": "a40bf062379c6dd26d7a9e35ac181f152a77bea1e049dc4dfb4666c80abcb8db",
+    "regress.py": "b22f7366b86ed0a9e90b77496f589b1926782970030168e0e28ad47b3d62a7b8",
+    "reporting.py": "ca31843008d1310c1f2196f8052af55fdae0708283f0c0ac2b849efdb789a342",
+    "verify.py": "2782fccd9963d61e9f6d570ca0c3c650daf98c45f2d663637e2b0d1d6c81a0be"
+  },
+  "limitations": "Same fixed folds used for scanning and selection: descriptive CV, no unbiased final test estimate."
+}

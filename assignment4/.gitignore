@@ -1,0 +1,17 @@
+# Course-provided inputs stay local.
+/assignment4-data/
+/Medical Data Classification and Regression (Assignment - 4).pdf
+
+
+# Local editor settings, archives and Python caches.
+/.vscode/
+/.idea/
+/tmp/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+Thumbs.db
+.DS_Store
