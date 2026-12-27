@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from data import CLASSES, ROOT, load_splits
+from data import CLASSES, ROOT, load_splits, mask_input
 from infer import prepare, restore
 from plotting import plt, save
 
@@ -145,6 +145,30 @@ def get_probs(name):
     return np.loadtxt(ROOT / "preds" / (name + ".csv"), delimiter=",", skiprows=1)[:, 1:8]
 
 
+@torch.no_grad()
+def probe_inputs(net, x, name, ids):
+    """Change the input only, keeping the full-image model and BN statistics fixed."""
+    assert not net.training
+    results = {}
+    for mode in ("full", "center", "border"):
+        p = net(mask_input(x, mode)).softmax(1).cpu().numpy()
+        if mode == "full":
+            np.testing.assert_allclose(p, get_probs(name)[ids], rtol=0, atol=1e-10)
+        results[mode] = p.tolist()
+    if name == "cnn_s0":
+        # Decompose the logit difference before rectification; negative terms matter.
+        nv, mel = CLASSES.index("nv"), CLASSES.index("mel")
+        features = net.features(x)
+        weights = net.head.weight[nv] - net.head.weight[mel]
+        bias = (net.head.bias[nv] - net.head.bias[mel]).item()
+        terms = (features * weights[:, None, None]).sum(1) / (features.size(2) * features.size(3))
+        p = np.asarray(results["full"])
+        np.testing.assert_allclose(terms.sum((1, 2)).cpu().numpy() + bias,
+                                   np.log(p[:, nv] / p[:, mel]), rtol=0, atol=1e-10)
+        results["nv_minus_mel"] = dict(bias=bias, spatial_terms=terms.cpu().tolist())
+    return results
+
+
 def explain(device="cuda"):
     torch.set_num_threads(4)
     images, y = load_splits()["test"]
@@ -152,6 +176,8 @@ def explain(device="cuda"):
     ids = select_pairs(y, cnn_p, vit_p)
     cnn, ck = restore(ROOT/"runs/cnn_s0/best.pt", device)
     x = prepare(images[ids], ck).to(device=device, dtype=torch.float64)
+    # Run before the zero-input control changes the CNN's padding mode.
+    probe = dict(ids=ids, classes=CLASSES, cnn_s0=probe_inputs(cnn, x, "cnn_s0", ids))
     logits, cam, checks = grad_cam(cnn, x)
     np.testing.assert_allclose(logits.softmax(1).cpu().numpy(), cnn_p[ids], atol=1e-8)
     zeros = torch.zeros_like(x[:1])
@@ -183,6 +209,7 @@ def explain(device="cuda"):
         audit[name] = dict(row_error=err, **swap_patches(model, x, logits, maps))
         raw.append(maps)
         if name == "vit_s0":
+            probe[name] = probe_inputs(model, x, name, ids)
             triplets(images, y, ids, upsample(maps), vit_p, "Rollout", "vit")
     grids = [scale(m).cpu().numpy() for m in raw]
     grid_comparison(images, ids, grids)
@@ -195,6 +222,7 @@ def explain(device="cuda"):
         audit["pairs"].append(dict(index=idx, peaks=peaks, corr=corr(a,b), no_pos_corr=corr(b,c)))
     out = ROOT / "results"
     out.mkdir(exist_ok=True)
+    (out / "mask_probe.json").write_text(json.dumps(probe, indent=2), encoding="utf-8")
     (out / "attention.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
     np.savez_compressed(out / "maps.npz", ids=ids, grad_cam=cam.cpu().numpy(),
                         rollout=raw[1].cpu().numpy(), no_pos=raw[2].cpu().numpy(),

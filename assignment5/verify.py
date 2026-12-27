@@ -123,6 +123,29 @@ def verify_reproduction(main, audit):
     check_supplements(refs)
 
 
+def check_probes(attn, labels):
+    from explain import get_probs, select_pairs
+    from reporting import mask_table
+    raw = {k: get_probs(k) for k in ("cnn_s0", "vit_s0", "cnn_center", "cnn_border")}
+    ids = select_pairs(labels, raw["cnn_s0"], raw["vit_s0"])
+    probe = read(ROOT/"results/mask_probe.json")
+    assert ids == attn["ids"] == probe["ids"] and tuple(probe["classes"]) == CLASSES
+    for name in ("cnn_s0", "vit_s0"):
+        for mode in ("full", "center", "border"):
+            p = np.asarray(probe[name][mode])
+            assert p.shape == (6, 7) and np.all((0 < p) & (p <= 1))
+            np.testing.assert_allclose(p.sum(1), 1., atol=1e-12, rtol=0)
+        np.testing.assert_allclose(probe[name]["full"], raw[name][ids], atol=1e-10, rtol=0)
+    gap = probe["cnn_s0"]["nv_minus_mel"]
+    spatial = np.asarray(gap["spatial_terms"])
+    assert spatial.shape == (6, 7, 7)
+    p = raw["cnn_s0"][ids]
+    np.testing.assert_allclose(spatial.sum((1, 2)) + gap["bias"],
+                               np.log(p[:, CLASSES.index("nv")] / p[:, CLASSES.index("mel")]),
+                               atol=1e-10, rtol=0)
+    assert mask_table(probe, raw, labels) in (ROOT/"report.md").read_text(encoding="utf-8")
+
+
 def verify():
     torch.set_num_threads(4)
     arrays = load_splits()
@@ -149,12 +172,19 @@ def verify():
         for link in re.findall(r"\]\(([^)]+)\)",content):
             assert (ROOT/link).exists(), link
         if file == "report.md":
-            assert content.count("<!-- table:")==content.count("<!-- /table -->")==16
+            assert content.count("<!-- table:")==content.count("<!-- /table -->")==18
             for model in ("mlp", "cnn", "vit"):
                 block = content.split(f"<!-- table:{model} -->")[1].split("<!-- /table -->")[0]
                 assert block.count("通过") == 3
-            from reporting import course_classes
-            assert course_classes(read(ROOT/"assignment5-data/baseline_scores.json")) in content
+            from reporting import course_classes, pm
+            refs = read(ROOT/"assignment5-data/baseline_scores.json")
+            data = {m: [main[f"{m}_s{i}"] for i in range(3)] for m in ("mlp","cnn","vit")}
+            assert course_classes(refs, data) in content
+            for m, scores in data.items():
+                f1 = [s["macro_f1"] for s in scores]
+                assert pm(f1) in content
+                published = [s["macro_f1"] for s in refs[m]["seeds"].values()]
+                assert abs(np.std(published, ddof=0) - refs[m]["std"]["macro_f1"]) < .0001
             assert content.count("![")==10
         else:
             assert len(re.findall(r"^## [1-4]",content,re.M))==4
@@ -162,6 +192,7 @@ def verify():
         with Image.open(path) as im:
             im.verify()
     attn = read(ROOT/"results/attention.json")
+    check_probes(attn, arrays["test"][1])
     with np.load(ROOT/"results/maps.npz") as maps:
         assert np.array_equal(maps["ids"],attn["ids"])
         for k in ("grad_cam","rollout","no_pos"):
@@ -175,7 +206,7 @@ def verify():
         assert (rows[:2,9]>=.80).all() and (rows[2:4,9]<.60).all()
     print(f"{len(errors)} training logs, checkpoints and test CSVs passed. "
           f"Max probability sum error {max(errors):.3g}.")
-    print("16 generated tables, 10 figures, 12 heatmaps, 4 discussions and relative links checked.")
+    print("18 generated tables, 10 figures, 12 heatmaps, mask probes, 4 discussions and links checked.")
 
 
 if __name__ == "__main__":

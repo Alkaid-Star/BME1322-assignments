@@ -29,16 +29,16 @@ def table(headers, rows):
 
 
 def pm(values, digits=4):
-    return f"{np.mean(values):.{digits}f} ± {np.std(values):.{digits}f}"
+    return f"{np.mean(values):.{digits}f} ± {np.std(values, ddof=0):.{digits}f}"
 
 
-def course_classes(refs):
-    """Read the two three-decimal tables supplied in the 2026-12-27 erratum."""
+def course_classes(refs, data):
+    """Align three-seed local scores with the three-decimal erratum, class by class."""
     with (ROOT / "course_per_class.csv").open(encoding="utf-8", newline="") as fh:
         header, *rows = csv.reader(fh)
     assert header == ["model", "metric", *CLASSES]
     assert [r[:2] for r in rows] == [[m, k] for m in NAMES for k in ("recall", "f1")]
-    body = []
+    published = {}
     for model, metric, *values in rows:
         scores = np.array(values, dtype=float)
         assert len(scores) == len(CLASSES)
@@ -48,8 +48,31 @@ def course_classes(refs):
             np.testing.assert_allclose(scores, ref["per_class_recall_mean"], atol=.00055, rtol=0)
         key = "bacc" if metric == "recall" else "macro_f1"
         np.testing.assert_allclose(scores.mean(), ref["mean"][key], atol=.00055, rtol=0)
-        body.append([NAMES[model], "召回率" if metric == "recall" else "F1", *values])
-    return table(["课程模型", "指标", *CLASSES], body)
+        published[model, metric] = scores
+    body = []
+    for model, title in NAMES.items():
+        for i, label in enumerate(CLASSES):
+            cells = [title, label]
+            for metric in ("recall", "f1"):
+                values = [s[f"per_class_{metric}"][i] for s in data[model]]
+                target = published[model, metric][i]
+                cells.extend([pm(values), f"{target:.3f}", f"{np.mean(values)-target:+.4f}"])
+            body.append(cells)
+    return table(["模型", "类别", "本机召回率", "课程召回率", "Δ召回率",
+                  "本机 F1", "课程 F1", "ΔF1"], body)
+
+
+def mask_table(probe, raw, y):
+    def top(p):
+        k = int(np.argmax(p))
+        return f"{CLASSES[k]} {p[k]:.3f}"
+    rows = []
+    for i, idx in enumerate(probe["ids"]):
+        rows.append([idx, CLASSES[y[idx]], top(raw["cnn_s0"][idx]), top(raw["vit_s0"][idx]),
+                     top(probe["cnn_s0"]["center"][i]), top(probe["vit_s0"]["center"][i]),
+                     top(raw["cnn_center"][idx]), top(raw["cnn_border"][idx])])
+    return table(["图号", "真值", "CNN 原图", "ViT 原图", "CNN 遮边", "ViT 遮边",
+                  "中心训练", "边框训练"], rows)
 
 
 def referral_audit(probs, y, data):
@@ -122,10 +145,15 @@ def report():
     keys = ["acc", "bacc", "macro_f1", "auc_ovr", "auc_mel", "ece"]
     t["main"] = table(["模型", "准确率", "平衡准确率", "macro-F1", "AUC OvR", "AUC mel", "ECE"],
                       group(keys) + [["恒报 nv", *[f"{majority[k]:.4f}" for k in keys]]])
-    t["recall"] = table(["真实类", "测试例数", *NAMES.values(), "恒报 nv"],
-        [[label, counts[2,i], *[pm([s["per_class_recall"][i] for s in data[m]]) for m in NAMES],
-          int(i==5)] for i,label in enumerate(CLASSES)])
-    t["course_classes"] = course_classes(refs)
+    t["recall"] = table(["真实类", "每种子例数", *NAMES.values(), "恒报 nv"],
+        [[label, counts[2,i], *[" / ".join(str(s["confusion"][i][i]) for s in data[m]) for m in NAMES],
+          counts[2,i] if i==5 else 0] for i,label in enumerate(CLASSES)])
+    t["class_means"] = table(
+        ["模型", "本机平衡准确率", "课程平衡准确率", "本机 macro-F1", "课程 macro-F1"],
+        [[NAMES[m], *[f"{value:.4f}" for k in ("bacc", "macro_f1")
+                      for value in (np.mean([s[k] for s in data[m]]), refs[m]["mean"][k])]]
+         for m in NAMES])
+    t["course_classes"] = course_classes(refs, data)
     t["mel"] = table(["模型","AUC mel","敏感度","特异度","TP / 223（各种子）","TN / 1782（各种子）"],
         [row + ["/".join(str(s[k]) for s in data[m]) for k in ["tp","tn"]]
          for m,row in zip(NAMES,group(["auc_mel","sensitivity","specificity"]))])
@@ -142,6 +170,9 @@ def report():
         [[a["index"], *[str(tuple(p)) if p else "平坦" for p in a["peaks"][:2]],
           f"{a['corr']:.3f}" if a["corr"] is not None else "无定义", str(tuple(a["peaks"][2])),
           f"{a['no_pos_corr']:.3f}" if a["no_pos_corr"] is not None else "无定义"] for a in attention["pairs"]])
+    probe = read(RESULTS / "mask_probe.json")
+    assert probe["ids"] == attention["ids"]
+    t["mask_probe"] = mask_table(probe, raw, y)
     curves = {m: [] for m in NAMES}
     fractions = []
     for fraction in [10,25,50,100]:
