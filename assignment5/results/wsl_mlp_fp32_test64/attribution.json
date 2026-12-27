@@ -1,0 +1,188 @@
+{
+  "mlp_s0": [
+    {
+      "intervals": 310,
+      "logit_delta": 3.030172877976286,
+      "residual": 4.440892098500626e-16,
+      "index": 5,
+      "label": "nv",
+      "predicted": "nv",
+      "probability": 0.9419109992134159,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 302,
+      "logit_delta": 5.135694759408417,
+      "residual": 8.881784197001252e-16,
+      "index": 128,
+      "label": "mel",
+      "predicted": "mel",
+      "probability": 0.747907483169083,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 412,
+      "logit_delta": 4.526024167469789,
+      "residual": 1.7763568394002505e-15,
+      "index": 7,
+      "label": "mel",
+      "predicted": "mel",
+      "probability": 0.495318724558309,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 269,
+      "logit_delta": 0.6762152282583301,
+      "residual": 5.551115123125783e-16,
+      "index": 17,
+      "label": "bkl",
+      "predicted": "bkl",
+      "probability": 0.4518715499678085,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 423,
+      "logit_delta": 1.9282248290724593,
+      "residual": 8.881784197001252e-16,
+      "index": 66,
+      "label": "mel",
+      "predicted": "nv",
+      "probability": 0.7156788284695301,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 305,
+      "logit_delta": 0.7005428751279726,
+      "residual": 5.551115123125783e-16,
+      "index": 56,
+      "label": "df",
+      "predicted": "nv",
+      "probability": 0.3983684708923239,
+      "dtype": "float64"
+    }
+  ],
+  "mlp_s1": [
+    {
+      "intervals": 306,
+      "logit_delta": 2.5386741805991844,
+      "residual": 4.440892098500626e-16,
+      "index": 5,
+      "label": "nv",
+      "predicted": "nv",
+      "probability": 0.9228986126256776,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 304,
+      "logit_delta": 4.04288999742225,
+      "residual": 1.7763568394002505e-15,
+      "index": 128,
+      "label": "mel",
+      "predicted": "mel",
+      "probability": 0.6088429571239262,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 407,
+      "logit_delta": 4.098466131922146,
+      "residual": 8.881784197001252e-16,
+      "index": 7,
+      "label": "mel",
+      "predicted": "mel",
+      "probability": 0.4584924258134779,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 291,
+      "logit_delta": 0.9469383620034435,
+      "residual": 0.0,
+      "index": 17,
+      "label": "bkl",
+      "predicted": "bkl",
+      "probability": 0.47658197212874176,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 434,
+      "logit_delta": 1.72689160295864,
+      "residual": 8.881784197001252e-16,
+      "index": 66,
+      "label": "mel",
+      "predicted": "nv",
+      "probability": 0.6592352046962618,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 339,
+      "logit_delta": 3.3178568740871826,
+      "residual": 8.881784197001252e-16,
+      "index": 56,
+      "label": "df",
+      "predicted": "mel",
+      "probability": 0.3183639051322869,
+      "dtype": "float64"
+    }
+  ],
+  "mlp_s2": [
+    {
+      "intervals": 333,
+      "logit_delta": 2.9902234944522537,
+      "residual": 2.220446049250313e-15,
+      "index": 5,
+      "label": "nv",
+      "predicted": "nv",
+      "probability": 0.9307841558613513,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 298,
+      "logit_delta": 3.8135450140661735,
+      "residual": 4.440892098500626e-16,
+      "index": 128,
+      "label": "mel",
+      "predicted": "mel",
+      "probability": 0.646953655596564,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 388,
+      "logit_delta": 3.990229471303584,
+      "residual": 4.440892098500626e-16,
+      "index": 7,
+      "label": "mel",
+      "predicted": "mel",
+      "probability": 0.5305118481563126,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 295,
+      "logit_delta": 1.3051846370686264,
+      "residual": 4.440892098500626e-16,
+      "index": 17,
+      "label": "bkl",
+      "predicted": "bkl",
+      "probability": 0.5117362320389881,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 414,
+      "logit_delta": 1.6179186182550138,
+      "residual": 2.220446049250313e-16,
+      "index": 66,
+      "label": "mel",
+      "predicted": "nv",
+      "probability": 0.6003925735956107,
+      "dtype": "float64"
+    },
+    {
+      "intervals": 310,
+      "logit_delta": 2.9454658438318955,
+      "residual": 8.881784197001252e-16,
+      "index": 56,
+      "label": "df",
+      "predicted": "mel",
+      "probability": 0.37276124026775775,
+      "dtype": "float64"
+    }
+  ]
+}

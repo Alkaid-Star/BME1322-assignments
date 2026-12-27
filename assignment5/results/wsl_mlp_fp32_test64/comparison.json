@@ -1,0 +1,124 @@
+{
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "executable": "/home/alkaid/miniconda3/envs/BME1322Hw5/bin/python",
+    "python": "3.12.16",
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "numpy": "2.5.4",
+    "threads": 4,
+    "device": "cpu",
+    "amp": false,
+    "train": "float32",
+    "validation": "float32",
+    "test": "float64"
+  },
+  "runs": {
+    "mlp_s0": {
+      "reference": {
+        "acc": 0.7496,
+        "macro_f1": 0.4503
+      },
+      "fp32": {
+        "acc": 0.7536159600997506,
+        "macro_f1": 0.46896975017661824,
+        "delta": {
+          "acc": 0.004015960099750582,
+          "macro_f1": 0.01866975017661826
+        },
+        "passed": false
+      },
+      "fp64": {
+        "acc": 0.7536159600997506,
+        "macro_f1": 0.46896975017661824,
+        "delta": {
+          "acc": 0.004015960099750582,
+          "macro_f1": 0.01866975017661826
+        },
+        "passed": false
+      },
+      "best_epoch": 35,
+      "seconds": 29.828477125,
+      "same_training_history": true,
+      "same_checkpoint": true,
+      "identical_fp32_probs_to_prior_run": true,
+      "changed_ids": [],
+      "max_abs_probability_change": 5.896104761649035e-07,
+      "mean_abs_probability_change": 1.8820583424926135e-08,
+      "fp64_batch_change": 1.3877787807814457e-15,
+      "fp64_repeat_identical": true,
+      "n_test": 2005
+    },
+    "mlp_s1": {
+      "reference": {
+        "acc": 0.7436,
+        "macro_f1": 0.4344
+      },
+      "fp32": {
+        "acc": 0.7571072319201995,
+        "macro_f1": 0.47050950358053445,
+        "delta": {
+          "acc": 0.013507231920199425,
+          "macro_f1": 0.03610950358053444
+        },
+        "passed": false
+      },
+      "fp64": {
+        "acc": 0.7571072319201995,
+        "macro_f1": 0.47050950358053445,
+        "delta": {
+          "acc": 0.013507231920199425,
+          "macro_f1": 0.03610950358053444
+        },
+        "passed": false
+      },
+      "best_epoch": 28,
+      "seconds": 28.344316973999995,
+      "same_training_history": true,
+      "same_checkpoint": true,
+      "identical_fp32_probs_to_prior_run": true,
+      "changed_ids": [],
+      "max_abs_probability_change": 2.6365791144788986e-07,
+      "mean_abs_probability_change": 1.616456512292726e-08,
+      "fp64_batch_change": 7.771561172376096e-16,
+      "fp64_repeat_identical": true,
+      "n_test": 2005
+    },
+    "mlp_s2": {
+      "reference": {
+        "acc": 0.7476,
+        "macro_f1": 0.4615
+      },
+      "fp32": {
+        "acc": 0.7381546134663342,
+        "macro_f1": 0.43395799027087856,
+        "delta": {
+          "acc": -0.00944538653366589,
+          "macro_f1": -0.027542009729121464
+        },
+        "passed": false
+      },
+      "fp64": {
+        "acc": 0.7381546134663342,
+        "macro_f1": 0.43395799027087856,
+        "delta": {
+          "acc": -0.00944538653366589,
+          "macro_f1": -0.027542009729121464
+        },
+        "passed": false
+      },
+      "best_epoch": 24,
+      "seconds": 29.214441538999992,
+      "same_training_history": true,
+      "same_checkpoint": true,
+      "identical_fp32_probs_to_prior_run": true,
+      "changed_ids": [],
+      "max_abs_probability_change": 3.9373369309370077e-07,
+      "mean_abs_probability_change": 1.573663175772754e-08,
+      "fp64_batch_change": 1.1102230246251565e-15,
+      "fp64_repeat_identical": true,
+      "n_test": 2005
+    }
+  }
+}

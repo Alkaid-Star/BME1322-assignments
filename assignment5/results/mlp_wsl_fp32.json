@@ -1,0 +1,98 @@
+{
+  "environment": {
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "os": "Ubuntu 26.04.1 LTS",
+    "python": "3.12.16",
+    "executable": "/home/alkaid/miniconda3/envs/BME1322Hw5/bin/python",
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "numpy": "2.5.4",
+    "threads": 4,
+    "device": "cpu",
+    "amp": false,
+    "dtype": "float32"
+  },
+  "runs": {
+    "mlp_s0": {
+      "reference": {
+        "acc": 0.7496,
+        "macro_f1": 0.4503
+      },
+      "wsl": {
+        "acc": 0.7536159600997506,
+        "macro_f1": 0.46896975017661824,
+        "delta": {
+          "acc": 0.004015960099750582,
+          "macro_f1": 0.01866975017661826
+        },
+        "passed": false
+      },
+      "best_epoch": 35,
+      "best_val_macro_f1": 0.4569339212580102,
+      "seconds": 28.225330680000013,
+      "windows": {
+        "acc": 0.7496259351620947,
+        "macro_f1": 0.4555614560414497,
+        "delta": {
+          "acc": 2.593516209470348e-05,
+          "macro_f1": 0.00526145604144973
+        },
+        "passed": true
+      }
+    },
+    "mlp_s1": {
+      "reference": {
+        "acc": 0.7436,
+        "macro_f1": 0.4344
+      },
+      "wsl": {
+        "acc": 0.7571072319201995,
+        "macro_f1": 0.47050950358053445,
+        "delta": {
+          "acc": 0.013507231920199425,
+          "macro_f1": 0.03610950358053444
+        },
+        "passed": false
+      },
+      "best_epoch": 28,
+      "best_val_macro_f1": 0.45916786090878353,
+      "seconds": 28.171468860999994,
+      "windows": {
+        "acc": 0.743142144638404,
+        "macro_f1": 0.45990494748545874,
+        "delta": {
+          "acc": -0.0004578553615960379,
+          "macro_f1": 0.02550494748545873
+        },
+        "passed": false
+      }
+    },
+    "mlp_s2": {
+      "reference": {
+        "acc": 0.7476,
+        "macro_f1": 0.4615
+      },
+      "wsl": {
+        "acc": 0.7381546134663342,
+        "macro_f1": 0.43395799027087856,
+        "delta": {
+          "acc": -0.00944538653366589,
+          "macro_f1": -0.027542009729121464
+        },
+        "passed": false
+      },
+      "best_epoch": 24,
+      "best_val_macro_f1": 0.47595520584279594,
+      "seconds": 28.05781569699991,
+      "windows": {
+        "acc": 0.7436408977556109,
+        "macro_f1": 0.4312144157532035,
+        "delta": {
+          "acc": -0.003959102244389112,
+          "macro_f1": -0.030285584246796504
+        },
+        "passed": false
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "mlp_s0": {
+    "epochs": 40,
+    "best_epoch": 35,
+    "correct": 1511,
+    "test_count": 2005,
+    "training_protocol_matches_windows": true,
+    "course_model_same_probabilities": true,
+    "matching_classifications": 2005,
+    "different_predictions_vs_windows": 96,
+    "course_training": {
+      "epochs_matching_printed_loss_and_val_f1": 40,
+      "course_best_val_matches": true,
+      "course_test_exact_matches": {
+        "acc": true,
+        "macro_f1": true,
+        "confusion": true,
+        "auc_ovr": true,
+        "auc_mel": true,
+        "bacc": true,
+        "ece": false
+      },
+      "course_ece_abs_delta": 1.3877787807814457e-17,
+      "course_acc": 0.7536159600997506,
+      "course_macro_f1": 0.46896975017661824
+    }
+  },
+  "mlp_s1": {
+    "epochs": 40,
+    "best_epoch": 28,
+    "correct": 1518,
+    "test_count": 2005,
+    "training_protocol_matches_windows": true,
+    "course_model_same_probabilities": true,
+    "matching_classifications": 2005,
+    "different_predictions_vs_windows": 125,
+    "course_training": {
+      "epochs_matching_printed_loss_and_val_f1": 40,
+      "course_best_val_matches": true,
+      "course_test_exact_matches": {
+        "acc": true,
+        "macro_f1": true,
+        "confusion": true,
+        "auc_ovr": true,
+        "auc_mel": true,
+        "bacc": true,
+        "ece": false
+      },
+      "course_ece_abs_delta": 1.3877787807814457e-17,
+      "course_acc": 0.7571072319201995,
+      "course_macro_f1": 0.47050950358053445
+    }
+  },
+  "mlp_s2": {
+    "epochs": 40,
+    "best_epoch": 24,
+    "correct": 1480,
+    "test_count": 2005,
+    "training_protocol_matches_windows": true,
+    "course_model_same_probabilities": true,
+    "matching_classifications": 2005,
+    "different_predictions_vs_windows": 158,
+    "course_training": {
+      "epochs_matching_printed_loss_and_val_f1": 40,
+      "course_best_val_matches": true,
+      "course_test_exact_matches": {
+        "acc": true,
+        "macro_f1": true,
+        "confusion": true,
+        "auc_ovr": true,
+        "auc_mel": true,
+        "bacc": true,
+        "ece": false
+      },
+      "course_ece_abs_delta": 1.3877787807814457e-17,
+      "course_acc": 0.7381546134663342,
+      "course_macro_f1": 0.43395799027087856
+    }
+  }
+}
