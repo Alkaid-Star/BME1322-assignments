@@ -12,6 +12,7 @@ from sklearn.metrics import roc_auc_score
 from ablations import plan
 from data import CLASSES, MEAN, ROOT, STD, load_splits, mask_input, subset
 from models import build
+from reproduction import REPEAT_CASES, assess_main, check_supplements, compare
 from train import schedule
 
 
@@ -95,6 +96,33 @@ def check_run(job, y):
     return error, metrics
 
 
+def verify_reproduction(main, audit):
+    # Inclusive limits. Rounding to four places first can reverse the verdict.
+    ref = {"acc": .75, "macro_f1": .5}
+    for sign in (-1, 1):
+        boundary = {"acc": .75 + sign * .015, "macro_f1": .5 + sign * .03}
+        assert compare(boundary, ref)["passed"]
+        for key in boundary:
+            outside = {**boundary, key: boundary[key] + sign * .000001}
+            assert not compare(outside, ref)["passed"]
+
+    refs = read(ROOT/"assignment5-data/baseline_scores.json")
+    result = assess_main(refs, main)
+    assert result == read(ROOT/"results/reproduction.json")
+    misses = [name for name, row in result["runs"].items() if not row["passed"]]
+    print("2026-12-27 tolerance:", result["passed"], "/ 9. Exceptions:", misses)
+    assert not misses, misses
+    # A local repeat is a separate check of the implementation, not a failed comparison.
+    assert set(REPEAT_CASES) <= audit.keys()
+    for name, row in audit.items():
+        meta = read(ROOT/"runs"/name/"training.json")
+        assert row["device"] == meta["device"] and row["same_weights"] and row["same_confusion"]
+        assert row["best_val_macro_f1"] == meta["best_val_macro_f1"]
+        for metric in ("acc", "macro_f1"):
+            assert abs(row[metric] - main[name][metric]) < 1e-12, (name, metric)
+    check_supplements(refs)
+
+
 def verify():
     torch.set_num_threads(4)
     arrays = load_splits()
@@ -106,25 +134,27 @@ def verify():
     z = torch.ones(1,3,28,28)
     center, border = mask_input(z,"center"), mask_input(z,"border")
     assert center.sum()==1200 and border.sum()==1152 and torch.equal(center+border,z)
-    refs = read(ROOT/"assignment5-data/baseline_scores.json")
     audit = read(ROOT/"results/reference_check.json")
-    misses, errors = [], []
+    main, errors = {}, []
     for job in plan():
         err, metrics = check_run(job,arrays["test"][1])
         errors.append(err)
         if job["name"][-3:-1] == "_s":
-            target = refs[job["model"]]["seeds"][str(job["seed"])]
-            if any(abs(metrics[k]-target[k])>.015 for k in ("acc","macro_f1")):
-                misses.append(job["name"])
-    assert len(errors)==22 and set(audit)==set(misses)
-    assert all(v["same_weights"] and v["same_confusion"] for v in audit.values())
+            main[job["name"]] = metrics
+    assert len(errors)==22 and len(main)==9
+    verify_reproduction(main, audit)
     for file in ("report.md","analysis.md"):
         content = (ROOT/file).read_text(encoding="utf-8")
         assert "\ufffd" not in content and "@@" not in content
         for link in re.findall(r"\]\(([^)]+)\)",content):
             assert (ROOT/link).exists(), link
         if file == "report.md":
-            assert content.count("<!-- table:")==content.count("<!-- /table -->")==15
+            assert content.count("<!-- table:")==content.count("<!-- /table -->")==16
+            for model in ("mlp", "cnn", "vit"):
+                block = content.split(f"<!-- table:{model} -->")[1].split("<!-- /table -->")[0]
+                assert block.count("通过") == 3
+            from reporting import course_classes
+            assert course_classes(read(ROOT/"assignment5-data/baseline_scores.json")) in content
             assert content.count("![")==10
         else:
             assert len(re.findall(r"^## [1-4]",content,re.M))==4
@@ -145,8 +175,7 @@ def verify():
         assert (rows[:2,9]>=.80).all() and (rows[2:4,9]<.60).all()
     print(f"{len(errors)} training logs, checkpoints and test CSVs passed. "
           f"Max probability sum error {max(errors):.3g}.")
-    print("15 tables, 10 figures, 12 heatmaps, 4 discussions and relative links checked.")
-    print("Published tolerance:", 9-len(misses), "/ 9. Exceptions:", misses)
+    print("16 generated tables, 10 figures, 12 heatmaps, 4 discussions and relative links checked.")
 
 
 if __name__ == "__main__":

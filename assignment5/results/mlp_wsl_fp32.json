@@ -25,7 +25,7 @@
           "acc": 0.004015960099750582,
           "macro_f1": 0.01866975017661826
         },
-        "passed": false
+        "passed": true
       },
       "best_epoch": 35,
       "best_val_macro_f1": 0.4569339212580102,
@@ -64,7 +64,7 @@
           "acc": -0.0004578553615960379,
           "macro_f1": 0.02550494748545873
         },
-        "passed": false
+        "passed": true
       }
     },
     "mlp_s2": {
@@ -79,7 +79,7 @@
           "acc": -0.00944538653366589,
           "macro_f1": -0.027542009729121464
         },
-        "passed": false
+        "passed": true
       },
       "best_epoch": 24,
       "best_val_macro_f1": 0.47595520584279594,

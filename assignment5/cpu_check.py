@@ -1,4 +1,4 @@
-"""Run the four missed baselines on CPU, extending to nine only if all pass."""
+"""Run the original four CPU controls, extending to nine only if all pass."""
 import os
 
 os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
@@ -12,14 +12,13 @@ import numpy as np
 
 from data import ROOT, Loaders, load_splits, normalize
 from models import build
+from reproduction import KEYS, REPEAT_CASES, compare
 from train import device_for, train_one
 
 
-FIRST = ("mlp_s0", "cnn_s1", "cnn_s2", "vit_s2")
+FIRST = REPEAT_CASES
 REMAINING = ("mlp_s1", "mlp_s2", "cnn_s0", "vit_s0", "vit_s1")
 OUT = ROOT / "runs" / "cpu_fp32"
-KEYS = ("acc", "macro_f1")
-TOL = 0.015
 
 
 def read(path):
@@ -53,12 +52,6 @@ def test(folder, arrays):
     (folder / "test.csv").write_bytes(csv_bytes(p, ck["classes"]))
     save(folder / "metrics.json", metrics)
     return metrics
-
-
-def compare(metrics, ref):
-    delta = {k: metrics[k] - ref[k] for k in KEYS}
-    return {**{k: metrics[k] for k in KEYS}, "delta": delta,
-            "passed": all(abs(d) <= TOL for d in delta.values())}
 
 
 def main():

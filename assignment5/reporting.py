@@ -1,4 +1,5 @@
 """Regenerate the report tables and plots, preserving authored text outside markers."""
+import csv
 import json
 import re
 
@@ -10,6 +11,7 @@ from explain import get_probs
 from metrics import evaluate
 from paired import paired_stats
 from plotting import NAMES
+from reproduction import assess_main
 
 RESULTS = ROOT / "results"
 PRED = ROOT / "preds"
@@ -28,6 +30,26 @@ def table(headers, rows):
 
 def pm(values, digits=4):
     return f"{np.mean(values):.{digits}f} ± {np.std(values):.{digits}f}"
+
+
+def course_classes(refs):
+    """Read the two three-decimal tables supplied in the 2026-12-27 erratum."""
+    with (ROOT / "course_per_class.csv").open(encoding="utf-8", newline="") as fh:
+        header, *rows = csv.reader(fh)
+    assert header == ["model", "metric", *CLASSES]
+    assert [r[:2] for r in rows] == [[m, k] for m in NAMES for k in ("recall", "f1")]
+    body = []
+    for model, metric, *values in rows:
+        scores = np.array(values, dtype=float)
+        assert len(scores) == len(CLASSES)
+        ref = refs[model]
+        # Rounding to 3 and 4 decimals contributes up to 0.0005 + 0.00005.
+        if metric == "f1":
+            np.testing.assert_allclose(scores, ref["per_class_recall_mean"], atol=.00055, rtol=0)
+        key = "bacc" if metric == "recall" else "macro_f1"
+        np.testing.assert_allclose(scores.mean(), ref["mean"][key], atol=.00055, rtol=0)
+        body.append([NAMES[model], "召回率" if metric == "recall" else "F1", *values])
+    return table(["课程模型", "指标", *CLASSES], body)
 
 
 def referral_audit(probs, y, data):
@@ -61,6 +83,8 @@ def report():
             for m,ns in names.items()}
     meta = {n: read(RUNS/n/"training.json") for ns in names.values() for n in ns}
     refs = read(ROOT / "assignment5-data/baseline_scores.json")
+    reproduction = assess_main(refs, all_metrics)
+    (RESULTS / "reproduction.json").write_text(json.dumps(reproduction, indent=2), encoding="utf-8")
     checks = read(RESULTS / "reference_check.json")
     attention = read(RESULTS / "attention.json")
     uncertainty = paired_stats(y, {n: p.argmax(1) for n,p in raw.items()})
@@ -83,14 +107,14 @@ def report():
     for m in NAMES:
         compare = []
         for i,s in enumerate(data[m]):
-            ref = refs[m]["seeds"][str(i)]
-            delta = [s[k]-ref[k] for k in ["acc","macro_f1"]]
-            mark = "通过" if max(map(abs,delta))<=.015 else "**超差**"
+            row = reproduction["runs"][f"{m}_s{i}"]
+            ref, delta = row["reference"], row["delta"]
+            mark = "通过" if row["passed"] else "**超差**"
             compare.append([i, f"{s['acc']:.4f} / {s['macro_f1']:.4f}",
                             f"{ref['acc']:.4f} / {ref['macro_f1']:.4f}",
-                            f"{delta[0]:+.4f} / {delta[1]:+.4f}　{mark}"])
+                            f"{delta['acc']:+.4f} / {delta['macro_f1']:+.4f}　{mark}"])
         t[m] = table(["种子", "实测", "课程参考", "差值"], compare)
-    t["audit"] = table(["超差训练", "参考代码在本机的准确率 / F1", "最佳验证 F1", "权重逐位相同", "混淆矩阵相同"],
+    t["audit"] = table(["复核组", "本机课程代码准确率 / macro-F1", "最佳验证 macro-F1", "权重逐位相同", "混淆矩阵相同"],
         [[n, f"{v['acc']:.4f} / {v['macro_f1']:.4f}", f"{v['best_val_macro_f1']:.4f}",
           "是" if v["same_weights"] else "否", "是" if v["same_confusion"] else "否"] for n,v in checks.items()])
     def group(keys):
@@ -101,6 +125,7 @@ def report():
     t["recall"] = table(["真实类", "测试例数", *NAMES.values(), "恒报 nv"],
         [[label, counts[2,i], *[pm([s["per_class_recall"][i] for s in data[m]]) for m in NAMES],
           int(i==5)] for i,label in enumerate(CLASSES)])
+    t["course_classes"] = course_classes(refs)
     t["mel"] = table(["模型","AUC mel","敏感度","特异度","TP / 223（各种子）","TN / 1782（各种子）"],
         [row + ["/".join(str(s[k]) for s in data[m]) for k in ["tp","tn"]]
          for m,row in zip(NAMES,group(["auc_mel","sensitivity","specificity"]))])

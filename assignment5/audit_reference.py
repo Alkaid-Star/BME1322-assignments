@@ -1,4 +1,4 @@
-"""Local reproduction audit for rows outside §2.5, separate from model selection."""
+"""Check the original four controls and any new §2.5 misses on the same device."""
 import argparse
 import json
 import sys
@@ -7,6 +7,7 @@ import torch
 from torch.utils.data import DataLoader, Dataset, RandomSampler, SequentialSampler, BatchSampler
 
 from data import ROOT, DATA
+from reproduction import REPEAT_CASES, compare as compare_scores
 
 sys.path.insert(0, str(ROOT / "assignment5-data"))
 
@@ -67,7 +68,7 @@ def compare(device):
             name = f"{model}_s{seed}"
             reference = scores[model]["seeds"][str(seed)]
             own = json.loads((ROOT / "preds" / f"{name}.metrics.json").read_text())
-            if all(abs(reference[k]-own[k]) <= .015 for k in ("acc", "macro_f1")):
+            if name not in REPEAT_CASES and compare_scores(own, reference)["passed"]:
                 continue
             print("Auditing", name, flush=True)
             ref.set_seed(seed)
