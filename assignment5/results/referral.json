@@ -1,0 +1,209 @@
+{
+  "mlp_s0": {
+    "2005": {
+      "abstained": 0,
+      "accepted_mel_calls": 132,
+      "total_review": 132,
+      "missed_mel": 165,
+      "false_mel_calls": 74
+    },
+    "1604": {
+      "abstained": 401,
+      "accepted_mel_calls": 79,
+      "total_review": 480,
+      "missed_mel": 107,
+      "false_mel_calls": 41
+    },
+    "1296": {
+      "abstained": 709,
+      "accepted_mel_calls": 34,
+      "total_review": 743,
+      "missed_mel": 54,
+      "false_mel_calls": 13
+    }
+  },
+  "mlp_s1": {
+    "2005": {
+      "abstained": 0,
+      "accepted_mel_calls": 143,
+      "total_review": 143,
+      "missed_mel": 162,
+      "false_mel_calls": 82
+    },
+    "1604": {
+      "abstained": 401,
+      "accepted_mel_calls": 91,
+      "total_review": 492,
+      "missed_mel": 105,
+      "false_mel_calls": 47
+    },
+    "1264": {
+      "abstained": 741,
+      "accepted_mel_calls": 24,
+      "total_review": 765,
+      "missed_mel": 57,
+      "false_mel_calls": 8
+    }
+  },
+  "mlp_s2": {
+    "2005": {
+      "abstained": 0,
+      "accepted_mel_calls": 147,
+      "total_review": 147,
+      "missed_mel": 157,
+      "false_mel_calls": 81
+    },
+    "1604": {
+      "abstained": 401,
+      "accepted_mel_calls": 76,
+      "total_review": 477,
+      "missed_mel": 106,
+      "false_mel_calls": 36
+    },
+    "1264": {
+      "abstained": 741,
+      "accepted_mel_calls": 24,
+      "total_review": 765,
+      "missed_mel": 55,
+      "false_mel_calls": 9
+    }
+  },
+  "cnn_s0": {
+    "2005": {
+      "abstained": 0,
+      "accepted_mel_calls": 211,
+      "total_review": 211,
+      "missed_mel": 120,
+      "false_mel_calls": 108
+    },
+    "1604": {
+      "abstained": 401,
+      "accepted_mel_calls": 117,
+      "total_review": 518,
+      "missed_mel": 79,
+      "false_mel_calls": 43
+    },
+    "1419": {
+      "abstained": 586,
+      "accepted_mel_calls": 81,
+      "total_review": 667,
+      "missed_mel": 56,
+      "false_mel_calls": 26
+    }
+  },
+  "cnn_s1": {
+    "2005": {
+      "abstained": 0,
+      "accepted_mel_calls": 217,
+      "total_review": 217,
+      "missed_mel": 113,
+      "false_mel_calls": 107
+    },
+    "1604": {
+      "abstained": 401,
+      "accepted_mel_calls": 131,
+      "total_review": 532,
+      "missed_mel": 76,
+      "false_mel_calls": 55
+    },
+    "1386": {
+      "abstained": 619,
+      "accepted_mel_calls": 83,
+      "total_review": 702,
+      "missed_mel": 50,
+      "false_mel_calls": 28
+    }
+  },
+  "cnn_s2": {
+    "2005": {
+      "abstained": 0,
+      "accepted_mel_calls": 198,
+      "total_review": 198,
+      "missed_mel": 118,
+      "false_mel_calls": 93
+    },
+    "1604": {
+      "abstained": 401,
+      "accepted_mel_calls": 116,
+      "total_review": 517,
+      "missed_mel": 72,
+      "false_mel_calls": 42
+    },
+    "1403": {
+      "abstained": 602,
+      "accepted_mel_calls": 66,
+      "total_review": 668,
+      "missed_mel": 55,
+      "false_mel_calls": 18
+    }
+  },
+  "vit_s0": {
+    "2005": {
+      "abstained": 0,
+      "accepted_mel_calls": 198,
+      "total_review": 198,
+      "missed_mel": 121,
+      "false_mel_calls": 96
+    },
+    "1604": {
+      "abstained": 401,
+      "accepted_mel_calls": 102,
+      "total_review": 503,
+      "missed_mel": 77,
+      "false_mel_calls": 35
+    },
+    "1441": {
+      "abstained": 564,
+      "accepted_mel_calls": 67,
+      "total_review": 631,
+      "missed_mel": 59,
+      "false_mel_calls": 16
+    }
+  },
+  "vit_s1": {
+    "2005": {
+      "abstained": 0,
+      "accepted_mel_calls": 220,
+      "total_review": 220,
+      "missed_mel": 111,
+      "false_mel_calls": 108
+    },
+    "1604": {
+      "abstained": 401,
+      "accepted_mel_calls": 120,
+      "total_review": 521,
+      "missed_mel": 68,
+      "false_mel_calls": 46
+    },
+    "1412": {
+      "abstained": 593,
+      "accepted_mel_calls": 77,
+      "total_review": 670,
+      "missed_mel": 51,
+      "false_mel_calls": 23
+    }
+  },
+  "vit_s2": {
+    "2005": {
+      "abstained": 0,
+      "accepted_mel_calls": 210,
+      "total_review": 210,
+      "missed_mel": 120,
+      "false_mel_calls": 107
+    },
+    "1604": {
+      "abstained": 401,
+      "accepted_mel_calls": 111,
+      "total_review": 512,
+      "missed_mel": 81,
+      "false_mel_calls": 40
+    },
+    "1396": {
+      "abstained": 609,
+      "accepted_mel_calls": 65,
+      "total_review": 674,
+      "missed_mel": 58,
+      "false_mel_calls": 17
+    }
+  }
+}

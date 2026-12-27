@@ -1,0 +1,8 @@
+# Python 3.12. For CUDA, install the matching PyTorch wheels first (report.md).
+torch==2.9.1
+torchvision==0.24.1
+numpy==2.5.4
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+Pillow==13.0.0

@@ -1,0 +1,27 @@
+{
+  "initialization_and_forward": {
+    "mlp": [
+      0,
+      1,
+      2
+    ],
+    "cnn": [
+      0,
+      1,
+      2
+    ],
+    "vit": [
+      0,
+      1,
+      2
+    ]
+  },
+  "loader_model": "cnn_s0",
+  "identical_train_val_batches": [
+    54,
+    4,
+    54,
+    4
+  ],
+  "rng_equal": true
+}

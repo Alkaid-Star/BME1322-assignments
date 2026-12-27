@@ -1,0 +1,13 @@
+# Course materials and local training artifacts
+/assignment5-data/
+/Dermoscopic Classification and Attention Attribution (Assignment - 5).pdf
+/README.txt
+*.npz
+!/results/maps.npz
+/runs/
+*.pt
+log.csv
+/tmp/
+__pycache__/
+*.py[cod]
+/.vscode/
